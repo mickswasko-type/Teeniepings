@@ -1408,6 +1408,151 @@ footer{background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--sky
 .splash-word{color:#fff; text-shadow:0 2px 0 rgba(27,14,63,.3), 0 0 18px rgba(255,236,160,.8);}
 @media (prefers-reduced-motion:reduce){ body::after,.hero-stars,.hero-gem,.hero-ping img,.daycard.todo::after{animation:none;} }
 
+/* ---------- STORY QUEST (choose-your-own adventure) ---------- */
+.sq-wrap{max-width:640px; margin:0 auto;}
+.sq-cover{position:relative; overflow:hidden; text-align:center; color:#fff; border-radius:32px; padding:26px 18px 24px; border:3px solid rgba(255,255,255,.85);
+  background:radial-gradient(120% 90% at 0% 0%, color-mix(in srgb,var(--sun) 40%,transparent), transparent 55%),
+    linear-gradient(145deg,color-mix(in srgb,var(--pink-deep) 50%,#1B0E3F),var(--pink-deep) 55%,var(--pink));
+  box-shadow:0 10px 0 color-mix(in srgb,var(--pink-deep) 40%,transparent), 0 20px 34px color-mix(in srgb,var(--pink-deep) 30%,transparent);}
+.sq-cover-star{width:92px; height:92px; animation:bob 3s ease-in-out infinite; filter:drop-shadow(0 0 16px rgba(255,236,160,.8));}
+.sq-cover h2{font:700 34px 'Fredoka'; margin:4px 0 2px; text-shadow:0 3px 0 rgba(27,14,63,.25);}
+.sq-cover p{font:700 15px 'Nunito'; margin:0 auto 16px; max-width:400px; opacity:.95;}
+.sq-cover .bigbtn{flex:none; padding:13px 26px; font-size:19px; background:linear-gradient(180deg,#FFF3B0,#FFD15C 55%,#F5AE2E); color:#5A3206; text-shadow:none; box-shadow:0 5px 0 #C77F12, inset 0 2px 0 rgba(255,255,255,.6);}
+.sq-cover .bigbtn.ghost{background:rgba(255,255,255,.18); color:#fff; box-shadow:inset 0 0 0 2px rgba(255,255,255,.7);}
+.sq-cover-btns{display:flex; flex-wrap:wrap; gap:10px; justify-content:center;}
+.sq-h{font:700 21px 'Fredoka'; color:var(--ink); margin:18px 2px 10px; text-align:center;}
+.sq-sub{font:700 14px 'Nunito'; color:var(--ink-soft); text-align:center; margin:-6px 0 12px;}
+.sq-heroes{display:grid; grid-template-columns:1fr 1fr; gap:12px;}
+.sq-herocard{position:relative; cursor:pointer; border:3px solid #fff; border-radius:26px; padding:12px 10px 14px; text-align:center; color:var(--ink); overflow:hidden;
+  background:linear-gradient(170deg,#fff,color-mix(in srgb,var(--c1) 30%,#fff)); box-shadow:0 6px 0 color-mix(in srgb,var(--c2) 30%,transparent); transition:transform .12s;}
+.sq-herocard.on{border-color:var(--c2); box-shadow:0 0 0 4px color-mix(in srgb,var(--c2) 35%,transparent), 0 6px 0 color-mix(in srgb,var(--c2) 45%,transparent); transform:translateY(-3px);}
+.sq-heroart{height:150px; display:flex; align-items:flex-end; justify-content:center; font-size:92px; line-height:1;}
+.sq-heroart img{height:100%; filter:drop-shadow(0 4px 0 rgba(71,42,68,.15));}
+.sq-heroname{font:700 22px 'Fredoka'; margin-top:6px;}
+.sq-herodesc{font:700 12.5px 'Nunito'; color:var(--ink-soft); line-height:1.3;}
+.sq-picks{display:flex; flex-wrap:wrap; gap:8px; justify-content:center;}
+.sq-pick{border:3px solid #fff; background:#fff; border-radius:20px; padding:8px 8px 6px; cursor:pointer; width:92px; text-align:center; box-shadow:0 4px 0 var(--edge2); color:var(--ink); transition:transform .12s;}
+.sq-pick .badge{width:62px; height:62px; flex-basis:62px; margin:0 auto; font-size:30px;}
+.sq-pick .nm{font:700 12.5px 'Fredoka'; margin-top:4px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+.sq-pick .em{font:700 10px 'Nunito'; color:var(--ink-soft); line-height:1.15;}
+.sq-pick.on{border-color:var(--pink); box-shadow:0 0 0 3px var(--edge2), 0 4px 0 var(--pink); transform:translateY(-3px);}
+.sq-pick .face{width:62px; height:62px; margin:0 auto; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:34px; background:var(--soft2); border:3px solid #fff; box-shadow:0 0 0 2px var(--edge2);}
+.sq-plots{display:grid; gap:10px;}
+.sq-plot{display:flex; gap:12px; align-items:center; text-align:left; cursor:pointer; border:3px solid #fff; border-radius:22px; padding:12px 14px; background:#fff; color:var(--ink); box-shadow:0 5px 0 var(--edge2);}
+.sq-plot:active{transform:translateY(3px); box-shadow:0 2px 0 var(--edge2);}
+.sq-plot-ico{font-size:38px;}
+.sq-plot-t{font:700 18px 'Fredoka';}
+.sq-plot-d{font:700 13.5px 'Nunito'; color:var(--ink-soft); line-height:1.35;}
+
+.sq-hud{display:flex; align-items:center; gap:8px; flex-wrap:wrap; background:#fff; border:2px solid #fff; box-shadow:0 0 0 2px var(--edge); border-radius:18px; padding:7px 10px; margin-bottom:10px; font:700 14px 'Fredoka'; color:var(--ink);}
+.sq-sun{display:flex; gap:2px; align-items:center;}
+.sq-sun i{width:14px; height:14px; border-radius:50%; background:var(--edge); display:block;}
+.sq-sun i.on{background:radial-gradient(circle at 35% 35%,#FFF3B0,#FFC24B); box-shadow:0 0 6px rgba(255,194,75,.9);}
+.sq-trait{background:var(--soft2); border-radius:999px; padding:1px 8px; white-space:nowrap;}
+.sq-trait.pop{animation:sqPop .6s ease;}
+@keyframes sqPop{0%{transform:scale(1);}40%{transform:scale(1.5); background:var(--sun);}100%{transform:scale(1);}}
+.sq-bag{display:flex; gap:3px; font-size:18px;}
+.sq-pals{display:flex; margin-left:auto;}
+.sq-pals .badge{width:30px; height:30px; flex-basis:30px; font-size:14px; border-width:2px; margin-left:-6px;}
+.sq-pals .badge img{padding:2px;}
+.sq-quit{border:0; background:none; font-size:16px; cursor:pointer; opacity:.6; padding:0 2px;}
+
+.sq-stage{position:relative; aspect-ratio:16/9; border-radius:26px; overflow:hidden; container-type:inline-size; border:3px solid #fff;
+  box-shadow:0 8px 0 color-mix(in srgb,var(--pink-deep) 22%,transparent), 0 16px 26px color-mix(in srgb,var(--pink-deep) 16%,transparent); user-select:none; -webkit-user-select:none;}
+.sq-bg{position:absolute; inset:0; animation:sqFade .45s ease;}
+@keyframes sqFade{from{opacity:.2;}to{opacity:1;}}
+.sq-decor{position:absolute; transform:translate(-50%,-50%); line-height:1; pointer-events:none;}
+.sq-tint{position:absolute; inset:0; pointer-events:none; transition:background 1.2s;}
+.sq-tint.t2{background:linear-gradient(180deg,rgba(255,190,90,.22),transparent 70%);}
+.sq-tint.t1{background:linear-gradient(180deg,rgba(255,120,90,.38),rgba(120,60,160,.22));}
+.sq-tint.t0{background:radial-gradient(circle,#fff 0 .35cqw,transparent .5cqw) 3cqw 4cqw/23cqw 17cqw, radial-gradient(circle,#FFF0B8 0 .45cqw,transparent .6cqw) 12cqw 9cqw/31cqw 21cqw, linear-gradient(180deg,rgba(20,16,70,.72),rgba(40,26,90,.5));}
+.sq-rain{position:absolute; inset:0; pointer-events:none; background:repeating-linear-gradient(105deg,transparent 0 5cqw,rgba(255,255,255,.55) 5cqw 5.4cqw); background-size:14cqw 14cqw; animation:sqRain .5s linear infinite; opacity:.7;}
+@keyframes sqRain{to{background-position:-3.7cqw 14cqw;}}
+.sq-actor{position:absolute; transform:translateX(-50%); line-height:1; text-align:center; pointer-events:none;}
+.sq-actor > *{display:block; animation:sqIn .5s cubic-bezier(.3,1.5,.5,1) both;}
+.sq-actor img{width:100%; filter:drop-shadow(0 .6cqw 0 rgba(40,20,60,.2));}
+.sq-actor.flip img,.sq-actor.flip .e{transform:scaleX(-1);}
+.sq-actor.a-bob{animation:sqBob 2.6s ease-in-out infinite;}
+.sq-actor.a-hop{animation:sqHop .7s ease-in-out infinite;}
+.sq-actor.a-shake{animation:sqShake .5s ease-in-out infinite;}
+.sq-actor.a-spin{animation:sqSpin 1.6s linear infinite;}
+.sq-actor.a-peek{animation:sqPeek 2.4s ease-in-out infinite;}
+.sq-actor.a-float{animation:sqFloat 4s ease-in-out infinite;}
+.sq-actor.a-sad img{filter:drop-shadow(0 .6cqw 0 rgba(40,20,60,.2)) saturate(.55);}
+@keyframes sqIn{0%{opacity:0; transform:scale(.3) translateY(20%);}100%{opacity:1; transform:none;}}
+@keyframes sqBob{0%,100%{margin-bottom:0;}50%{margin-bottom:1.6cqw;}}
+@keyframes sqHop{0%,100%{margin-bottom:0;}50%{margin-bottom:5cqw;}}
+@keyframes sqShake{0%,100%{margin-left:0;}25%{margin-left:-.8cqw;}75%{margin-left:.8cqw;}}
+@keyframes sqSpin{to{rotate:360deg;}}
+@keyframes sqPeek{0%,100%{margin-bottom:-6cqw;}50%{margin-bottom:0;}}
+@keyframes sqFloat{0%,100%{margin-bottom:0; margin-left:0;}50%{margin-bottom:3cqw; margin-left:2cqw;}}
+.sq-caption{position:absolute; left:50%; top:4%; transform:translateX(-50%); background:rgba(255,255,255,.9); color:var(--ink); border-radius:999px; padding:.4cqw 2.4cqw; font:700 max(11px,2.6cqw) 'Fredoka'; white-space:nowrap; box-shadow:0 2px 0 rgba(0,0,0,.1);}
+
+.sq-book{background:#FFFDF8; border:3px solid #fff; box-shadow:0 0 0 2px var(--edge), 0 10px 22px color-mix(in srgb,var(--pink-deep) 11%,transparent); border-radius:24px; padding:14px 16px 16px; margin-top:12px;}
+.sq-line{font:700 18px/1.55 'Nunito'; color:var(--ink); margin:0 0 10px; animation:sqLine .4s ease;}
+.sq-line b{color:var(--pink-deep);}
+.sq-line.note{font-size:15px; color:var(--ink-soft); background:var(--soft); border-radius:14px; padding:8px 12px;}
+@keyframes sqLine{from{opacity:0; transform:translateY(6px);}to{opacity:1; transform:none;}}
+.sq-talk{display:flex; gap:10px; align-items:flex-start; margin:0 0 10px; animation:sqLine .4s ease;}
+.sq-talk .badge{width:46px; height:46px; flex-basis:46px; font-size:22px; border-width:2px;}
+.sq-talk .badge img{padding:3px;}
+.sq-talk .face{width:46px; height:46px; flex:0 0 46px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:26px; background:var(--soft2); border:2px solid #fff; box-shadow:0 0 0 2px var(--edge2); overflow:hidden;}
+.sq-talk .face img{width:100%; height:100%; object-fit:cover; object-position:50% 8%;}
+.sq-bubble{flex:1; background:#fff; border:2px solid var(--edge2); border-radius:6px 18px 18px 18px; padding:8px 12px; font:700 17px/1.45 'Nunito'; color:var(--ink);}
+.sq-bubble .who{display:block; font:700 12px 'Fredoka'; color:var(--pink-deep); letter-spacing:.3px;}
+.sq-more{display:block; width:100%; margin-top:4px; border:0; border-radius:16px; padding:11px; cursor:pointer; font:700 16px 'Fredoka'; background:var(--soft2); color:var(--pink-deep);}
+.sq-ask{font:700 16px 'Fredoka'; color:var(--pink-deep); margin:6px 0 8px;}
+.sq-choices{display:grid; gap:9px;}
+.sq-choice{display:flex; gap:10px; align-items:center; text-align:left; width:100%; cursor:pointer; border:2px solid var(--edge2); background:#fff; color:var(--ink); border-radius:18px; padding:12px 14px; font:700 17px/1.35 'Nunito'; box-shadow:0 4px 0 var(--edge2); transition:transform .1s, box-shadow .1s; animation:sqLine .4s ease both;}
+.sq-choice:nth-child(2){animation-delay:.08s;} .sq-choice:nth-child(3){animation-delay:.16s;} .sq-choice:nth-child(4){animation-delay:.24s;} .sq-choice:nth-child(5){animation-delay:.32s;}
+.sq-choice:active{transform:translateY(3px); box-shadow:0 1px 0 var(--edge2);}
+.sq-choice .ico{font-size:22px; flex:none;}
+.sq-choice .tag{margin-left:auto; flex:none; font:700 11px 'Fredoka'; color:var(--ink-soft); background:var(--soft2); border-radius:999px; padding:2px 8px; white-space:nowrap;}
+.sq-choice.locked{opacity:.5; cursor:default; box-shadow:none;}
+
+/* mini-games (drawn on the stage) */
+.sq-spots{position:absolute; inset:auto 0 8% 0; display:flex; justify-content:space-around; align-items:flex-end; padding:0 3%;}
+.sq-spot{border:0; background:rgba(255,255,255,.35); border-radius:3cqw; padding:1.4cqw 1.6cqw; cursor:pointer; font-size:11cqw; line-height:1; transition:transform .15s; box-shadow:0 0 0 .5cqw rgba(255,255,255,.6);}
+.sq-spot:active{transform:scale(.92);}
+.sq-spot.no{opacity:.35; animation:shake .35s; pointer-events:none;}
+.sq-spot.yes{background:#FFF3B0; box-shadow:0 0 0 .8cqw #FFD15C; animation:sqHop .5s 2;}
+.sq-spot small{display:block; font:700 max(10px,2.3cqw) 'Fredoka'; color:var(--ink); margin-top:.6cqw;}
+.sq-runner{position:absolute; width:17cqw; border:0; background:none; padding:0; cursor:pointer; transform:translate(-50%,0); transition:left .28s ease, bottom .28s ease;}
+.sq-runner img{width:100%; display:block; filter:drop-shadow(0 .6cqw 0 rgba(40,20,60,.2));}
+.sq-runner .e{font-size:13cqw;}
+.sq-runner.hit{animation:sqSpin .4s linear;}
+.sq-meter{position:absolute; left:50%; top:4%; transform:translateX(-50%); display:flex; gap:1.2cqw; background:rgba(255,255,255,.9); border-radius:999px; padding:.8cqw 2cqw; font:700 max(12px,3cqw) 'Fredoka'; color:var(--ink);}
+.sq-pads{position:absolute; inset:18% 8% 10%; display:grid; grid-template-columns:1fr 1fr; gap:2.5cqw;}
+.sq-padbtn{border:.6cqw solid #fff; border-radius:4cqw; font-size:9cqw; cursor:pointer; opacity:.78; transition:transform .1s, opacity .1s, filter .1s;}
+.sq-padbtn.lit{opacity:1; transform:scale(1.06); filter:brightness(1.35); box-shadow:0 0 4cqw #fff;}
+.sq-code{display:flex; gap:8px; justify-content:center; align-items:center; margin:6px 0 10px;}
+.sq-code .d{width:54px; height:60px; border-radius:14px; border:3px solid var(--edge2); background:#fff; font:700 30px 'Fredoka'; display:flex; align-items:center; justify-content:center; color:var(--ink);}
+.sq-keys{display:grid; grid-template-columns:repeat(5,1fr); gap:6px; max-width:330px; margin:0 auto;}
+.sq-keys button{height:46px; border-radius:12px; border:2px solid var(--edge2); background:var(--soft); font:700 20px 'Fredoka'; color:var(--ink); cursor:pointer;}
+.sq-cards{display:grid; grid-template-columns:1fr 1fr; gap:10px;}
+.sq-card{border:3px solid #fff; background:#fff; border-radius:20px; padding:10px 6px; cursor:pointer; text-align:center; box-shadow:0 4px 0 var(--edge2); color:var(--ink);}
+.sq-card .art{font-size:34px; line-height:1.15; letter-spacing:2px;}
+.sq-card.no{opacity:.35; pointer-events:none; animation:shake .35s;}
+.sq-card.yes{border-color:var(--sun); background:#FFF9E0;}
+.sq-map{position:absolute; inset:0;}
+.sq-map svg{position:absolute; inset:0; width:100%; height:100%;}
+
+/* ending */
+.sq-end{text-align:center;}
+.sq-end .sq-line,.sq-end .sq-talk,.sq-end .sq-bubble{text-align:left;}
+.sq-endcard{display:inline-block; margin:4px auto 10px; padding:14px 22px; border-radius:24px; color:#5A3206; border:3px solid #fff;
+  background:linear-gradient(160deg,#FFF6C2,#FFD15C 60%,#FFB0D9); box-shadow:0 6px 0 rgba(199,127,18,.4); animation:mgPop .7s cubic-bezier(.3,1.6,.5,1) both;}
+.sq-endcard .ico{font-size:46px; line-height:1.1;}
+.sq-endcard .t{font:700 21px 'Fredoka';}
+.sq-endcard .s{font:700 12px 'Nunito'; opacity:.8;}
+.sq-recap{text-align:left; background:var(--soft); border-radius:18px; padding:12px 14px 12px 30px; margin:10px 0; font:700 15px/1.5 'Nunito'; color:var(--ink);}
+.sq-recap li{margin-bottom:3px;}
+.sq-shelf{display:grid; grid-template-columns:repeat(auto-fill,minmax(96px,1fr)); gap:8px; margin-top:10px;}
+.sq-shelf div{background:#fff; border:2px solid var(--edge2); border-radius:16px; padding:8px 4px; text-align:center; font:700 11.5px 'Fredoka'; color:var(--ink); line-height:1.2;}
+.sq-shelf div .ico{display:block; font-size:28px;}
+.sq-shelf div.un{opacity:.45; filter:grayscale(1);}
+@media(max-width:420px){ .sq-line{font-size:17px;} .sq-bubble{font-size:16px;} .sq-choice{font-size:16px; padding:11px 12px;} .sq-heroart{height:120px; font-size:74px;} .sq-cover h2{font-size:28px;} }
+@media (prefers-reduced-motion:reduce){ .sq-actor,.sq-actor > *,.sq-rain{animation:none !important;} }
 </style>
 </head>
 <body>
@@ -1487,7 +1632,8 @@ footer{background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--sky
     </div>
 
     <h2 class="shelf-h"><svg viewBox="0 0 100 100"><use href="#jewelStar"/></svg>Mysteries &amp; magic</h2>
-    <div class="appgrid g4 cut-hex">
+    <div class="appgrid g5 cut-hex">
+        <button class="appicon" style="--c1:#FFD15C;--c2:#E8508F" onclick="showMode('quest')"><span class="ai-emoji">📖</span><span class="ai-label">Story Quest</span><span class="ai-sub" id="questTileSub">You choose the story!</span></button>
         <button class="appicon" style="--c1:#A98BEF;--c2:#5B3FA8" onclick="showMode('arcade')"><span class="ai-emoji">🕹️</span><span class="ai-label">Arcade Mystery</span><span class="ai-sub">Who took the coins?</span></button>
         <button class="appicon" style="--c1:#9FB0D6;--c2:#4A5A86" onclick="showMode('detective')"><span class="ai-emoji">🕵️</span><span class="ai-label">Ping Detective</span><span class="ai-sub">Solve the case</span></button>
         <button class="appicon" style="--c1:#FFC48C;--c2:#E8935A" onclick="showMode('tea')"><span class="ai-emoji">🫖</span><span class="ai-label">Tea Party</span><span class="ai-sub">Seat everyone!</span></button>
@@ -1799,6 +1945,10 @@ footer{background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--sky
   </section>
 
   <!-- ============ MATH CLUB (number bond test prep) ============ -->
+  <section id="quest" class="hidden">
+    <div class="sq-wrap" id="sqBody"></div>
+  </section>
+
   <section id="bonds" class="hidden">
     <div class="nb-wrap">
       <div class="nb-host" id="nbHost"></div>
@@ -2342,6 +2492,7 @@ function showMode(m){
   $('arcade').classList.toggle('hidden', m!=='arcade');
   $('stickers').classList.toggle('hidden', m!=='stickers');
   $('magic').classList.toggle('hidden', m!=='magic');
+  $('quest').classList.toggle('hidden', m!=='quest');
   $('homeBtn').classList.toggle('hidden', m==='home');
   if(m==='home') renderHome();
   if(m==='today') renderTodayDate();
@@ -2351,6 +2502,8 @@ function showMode(m){
   if(m==='paint' && paintView==='gallery') renderPaintGallery();
   if(m!=='bonds') nbHush();
   if(m==='bonds') bondsEnterMode();
+  if(m!=='quest') sqClearTimers();
+  if(m==='quest') questEnterMode();
   if(m==='rummy') ryEnterMode();
   if(m==='arcade') arEnterMode();
   if(m==='stickers') stEnterMode();
@@ -6135,6 +6288,1039 @@ function nmAnswer(n){
 }
 
 /* ================= INIT ================= */
+
+/* ================= STORY QUEST (choose-your-own adventure) =================
+   A story is a QUEUE of "beats". Each beat is a function that reads the story
+   state Q and returns a scene: {bg, actors, lines, choices | game}. A choice's
+   go() changes Q (traits, items, friends, time, mood…) and may return a
+   follow-up scene; returning nothing moves on to the next beat in the queue.
+   Because every beat reads Q, earlier choices change later scenes and endings.
+
+   TO ADD THINGS LATER
+   · a person (like Finn): add one entry to SQ_CAST — they become a pickable
+     travel buddy with their own lines, no other code needed.
+   · a travel encounter: add a function to SQ_BEATS and its id to SQ_JOURNEYS.
+   · a whole new story: add an entry to SQ_PLOTS (setup() fills Q.queue).
+   · Teeniepings come straight from PINGS, so new pings appear automatically. */
+const SQ_ROMI_IMG = 'images/_Romi.webp';
+const SQ_HEROES = {
+  romi:   {id:'romi',   name:'Romi',   c1:'#FF9CC2', c2:'#E84C8B', art:`<img src="${SQ_ROMI_IMG}" alt="Romi" onerror="this.outerHTML='👑'">`,
+           desc:'Princess of the Emotion Kingdom. Heartsping is always by your side.'},
+  willow: {id:'willow', name:'Willow', c1:'#C9A8FF', c2:'#8B3FD0', art:'👧',
+           desc:'You! Your Compact glows… and pulls you into the Teenieping world.'},
+};
+// People who can come along. intro = how the story introduces them for each hero.
+const SQ_CAST = {
+  finn: {id:'finn', name:'Finn', face:'👦',
+    intro:{willow:'your brother Finn', romi:'your friend Finn'},
+    lines:{
+      join:  ['Wait for me! I am coming too!', 'An adventure? I am SO in.'],
+      cheer: ['You can do it!', 'That was awesome!', 'Good thinking!'],
+      idea:  ['What if we look at it a different way?', 'Hmm. Read it one more time. I think the answer is hiding in there.'],
+      scared:['Um… you go first.', 'I am not scared. My knees are just… dancing.'],
+      joke:  ['Why did the Teenieping bring a ladder? To reach the high notes!', 'I would help, but I am very busy holding this snack.'],
+      win:   ['Best. Day. EVER.', 'Can we do that again tomorrow?'],
+    }},
+};
+const SQ_ITEMS = {
+  cookie:{e:'🍪', n:'cookie'}, lantern:{e:'🏮', n:'lantern'}, rope:{e:'🪢', n:'rope'}, ribbon:{e:'🎀', n:'ribbon'},
+  bell:{e:'🔔', n:'bell'}, map:{e:'🗺️', n:'map'}, gem:{e:'💎', n:'gem'},
+};
+const SQ_BG = {
+  town:   {css:'linear-gradient(180deg,#BDE8FF 0%,#E9F8FF 60%,#F7C9D9 60%,#F2B2C8 100%)', decor:[['🏡',18,46,22],['🏪',52,44,24],['🏠',85,47,20],['☁️',30,12,8],['☀️',90,12,9]]},
+  meadow: {css:'linear-gradient(180deg,#BDE8FF 0%,#E9F8FF 58%,#9BDD8E 58%,#6CC56A 100%)', decor:[['⛰️',80,44,26],['☁️',24,14,9],['🦋',66,30,5],['🌼',10,90,5],['🌷',92,88,5]]},
+  forest: {css:'linear-gradient(180deg,#9AD0B0 0%,#CDEBD3 55%,#5FA868 55%,#3F8650 100%)', decor:[['🌲',8,46,30],['🌳',28,44,24],['🌲',92,46,32],['🌳',72,43,22],['🍄',56,90,5]]},
+  river:  {css:'linear-gradient(180deg,#BDE8FF 0%,#E9F8FF 46%,#8FD98A 46%,#8FD98A 62%,#4FB8E8 62%,#6CCBF0 84%,#8FD98A 84%)', decor:[['🌳',8,34,20],['🌊',28,74,8],['🌊',52,76,8],['🌊',76,73,8],['🪨',93,58,7]]},
+  market: {css:'linear-gradient(180deg,#FFE2B8 0%,#FFF1DA 58%,#E9C79A 58%,#D9AE78 100%)', decor:[['⛺',18,42,24],['🎪',52,40,26],['⛺',86,44,22],['🎈',38,14,7],['🍎',70,88,5]]},
+  cave:   {css:'linear-gradient(180deg,#2E2748 0%,#463A66 60%,#2A2340 60%,#1E1930 100%)', indoor:true, decor:[['🪨',10,82,14],['🪨',90,80,16],['🦇',30,20,6],['💎',76,34,5],['🕸️',88,14,9]]},
+  castle: {css:'linear-gradient(180deg,#F6B7E0 0%,#FFD9C2 60%,#B8E6A8 60%,#8FCF7E 100%)', decor:[['🏰',50,38,30],['🌈',15,17,14],['✨',86,15,7]]},
+  hall:   {css:'linear-gradient(180deg,#E9C8FF 0%,#F6E3FF 62%,#C99AD8 62%,#B07FC4 100%)', indoor:true, decor:[['🖼️',18,26,10],['🕯️',38,22,6],['🕯️',62,22,6],['🖼️',82,26,10],['🎀',50,9,8]]},
+  bakery: {css:'linear-gradient(180deg,#FFF1DA 0%,#FFE6C2 58%,#D9A066 58%,#C48A52 100%)', indoor:true, decor:[['🪟',50,16,12],['🧁',16,46,8],['🍰',36,46,8],['🥐',64,46,8],['🍩',84,46,8]]},
+  hideout:{css:'linear-gradient(180deg,#3A2A5E 0%,#56408A 62%,#2B1F47 62%,#221838 100%)', indoor:true, decor:[['🕸️',9,14,10],['🦇',88,18,6]]},
+  street: {css:'linear-gradient(180deg,#BDE8FF 0%,#E9F8FF 55%,#D9D2E8 55%,#C4BBDA 100%)', decor:[['🏘️',50,40,34],['🌳',10,44,18],['🌳',90,44,18]]},
+  party:  {css:'linear-gradient(180deg,#FFC9E6 0%,#FFE9F4 60%,#F9B9D6 60%,#F29CC4 100%)', indoor:true, decor:[['🎉',14,18,9],['🎈',86,20,10],['🎈',30,24,8],['🎊',70,14,8],['🎂',50,58,12]]},
+  map:    {css:'linear-gradient(135deg,#FBEFD2,#F1DDAF)', indoor:true, decor:[['🧭',90,16,9]]},
+};
+function sqBg(id){ return SQ_BG[id] || (typeof ST_BGS!=='undefined' && ST_BGS[id]) || SQ_BG.meadow; }
+
+/* ---- what kind of Teenieping is it? (decides the right way to make friends) ---- */
+const SQ_CATS = {
+  shy:{ right:'gentle', ok:'listen', anim:'peek',
+    keys:['shy','sad','lonel','alone','fear','scare','worr','quiet','sleep','dream','tear','forget','calm','innocen','timid','cozy','little'],
+    tells:['It peeks out at you, then hides its face behind its tiny hands. Its ears are shaking.',
+           'It is curled up in a little ball. When you step closer, it squeaks and scoots back.'],
+    seen:'It was hiding and shaking like a leaf.',
+    hint:'It looked so scared. I think it just needs someone gentle and quiet.',
+    mischief:t=>`Somebody has made a huge pile out of all the ${t} and is hiding inside it. Now nobody can find anything! Soft little sniffles come from the pile.`,
+    rightTxt:n=>`You sit down and stay very still. Slowly… slowly… ${n} creeps out and sits beside you. It gives you a tiny smile.`,
+    why:'Everything was so loud. I only wanted a soft, quiet place to hide.' },
+  playful:{ right:'play', ok:'praise', anim:'hop',
+    keys:['fun','play','trick','joy','happy','happi','laugh','giggl','danc','music','game','excit','hop','silly','party','thrill','bounc','cheer','tickl','song','sing'],
+    tells:['It bounces in circles and giggles. It keeps looking back to see if you will chase it.',
+           'It hops from one foot to the other and sticks out its tongue. “Can\'t catch me!”'],
+    seen:'It was giggling and bouncing all over the place.',
+    hint:'It was looking for somebody to play with!',
+    mischief:t=>`All the ${t} have been stacked into one wobbly tower, as tall as a house! Somebody is giggling at the very top.`,
+    rightTxt:n=>`You hide behind your hands. “Peek-a-BOO!” ${n} squeals with joy and tumbles right into your lap, laughing.`,
+    why:'I was SO bored! Nobody wanted to play with me today.' },
+  grumpy:{ right:'listen', ok:'gentle', anim:'shake',
+    keys:['ang','grump','jealous','selfish','mine','greed','stubborn','complain','lazy','bored','competit','rage','mean','sulk','envy','rude','naught','fight','mess'],
+    tells:['It stomps its little feet and crosses its arms. “Hmph! Nobody EVER listens to me!”',
+           'It turns its back to you and puffs up its cheeks. “Go away. You won\'t listen. Nobody does.”'],
+    seen:'It was stomping around and shouting.',
+    hint:'It kept shouting that nobody ever listens to it.',
+    mischief:t=>`Every one of the ${t} has been knocked over. Somebody has scribbled “NO!” on the sign in big, messy letters.`,
+    rightTxt:n=>`You ask what is wrong. Then you stay quiet and listen to every word. ${n} talks and talks… and then lets out a big breath. “You really listened,” it says softly.`,
+    why:'I asked and asked for help, and everyone was too busy. So I got mad.' },
+  proud:{ right:'praise', ok:'play', anim:'bob',
+    keys:['prid','proud','cool','fashion','beaut','style','star','smart','right','clever','charm','cute','royal','perfect','best','shimmer','sparkl','glam','shine','fancy','art','paint','genius','show'],
+    tells:['It puffs out its chest and points at its work. “Ta-da! Isn\'t it the BEST thing you ever saw?”',
+           'It stands on tiptoe with its nose in the air. “I made ALL of this. Did you even notice?”'],
+    seen:'It was showing off and shouting “Look what I made!”',
+    hint:'It kept saying “Look what I made!” It loves it when somebody notices its work.',
+    mischief:t=>`Every one of the ${t} is covered in glitter. Each has a tiny flag that says “MADE BY THE BEST.”`,
+    rightTxt:n=>`“Wow,” you say. “You worked really hard on this. I love the colors.” ${n} turns pink and beams. “You noticed!”`,
+    why:'I wanted everyone to see what I can do. Nobody ever says “good job” to me.' },
+};
+const SQ_APPROACH = {
+  gentle:{ico:'🤫', t:'Sit down quietly and whisper, “Hello, little one.”', log:'sat down quietly',
+          wrong:n=>`${n} yawns. “Booo-ring!” It scoots a little farther away.`},
+  play:  {ico:'🙈', t:'Start a silly game of peek-a-boo.', log:'played peek-a-boo',
+          wrong:n=>`Your loud “BOO!” makes ${n} jump. It squeaks and backs away.`},
+  listen:{ico:'👂', t:'Ask, “What is wrong?” and really listen.', log:'asked what was wrong',
+          wrong:n=>`${n} is far too busy to talk. It zips right past your ear.`},
+  praise:{ico:'👏', t:'Say something nice about what it made.', log:'said something nice',
+          wrong:n=>`${n} looks at the mess and its cheeks turn red. That was not what it needed to hear.`},
+};
+function sqCat(p){
+  const text = [p.e, p.p, p.d].join(' ').toLowerCase();
+  let best = null, bestN = 0;
+  for(const k in SQ_CATS){ const n = SQ_CATS[k].keys.filter(w=>text.includes(w)).length; if(n > bestN){ best = k; bestN = n; } }
+  if(best) return best;
+  let h = 0; for(const c of p.n) h = (h*31 + c.charCodeAt(0)) >>> 0;
+  return Object.keys(SQ_CATS)[h % 4];
+}
+const SQ_PLACES = [
+  {id:'bakery', bg:'bakery', name:'the Harmony Town bakery', things:'cupcakes', spots:[
+    {e:'🛒', n:'cart', clue:'has wheels'}, {e:'🕰️', n:'clock', clue:'tells the time'}, {e:'🪑', n:'chair', clue:'you can sit on'}, {e:'🧺', n:'basket', clue:'you carry bread in'}]},
+  {id:'beach', bg:'beach', name:'Sunny Beach', things:'sandcastles', spots:[
+    {e:'⛱️', n:'umbrella', clue:'makes shade on a hot day'}, {e:'🪣', n:'bucket', clue:'you fill with sand'}, {e:'🛟', n:'ring', clue:'floats on water'}, {e:'🐚', n:'shell', clue:'once was a sea animal\'s home'}]},
+  {id:'garden', bg:'garden', name:'the Flower Garden', things:'flowerpots', spots:[
+    {e:'🌳', n:'tree', clue:'has branches and leaves'}, {e:'⛲', n:'fountain', clue:'splashes water all day'}, {e:'🪺', n:'nest', clue:'birds sleep in'}, {e:'🪜', n:'ladder', clue:'you climb up, step by step'}]},
+  {id:'arcade', bg:'arcade', name:'the Twinkle Arcade', things:'prize tickets', spots:[
+    {e:'🕹️', n:'game', clue:'has a stick and buttons'}, {e:'🧸', n:'teddy', clue:'is soft and cuddly'}, {e:'🎳', n:'pins', clue:'you knock down with a ball'}, {e:'🎁', n:'gift', clue:'is wrapped up with a bow'}]},
+  {id:'hall', bg:'hall', name:'the Royal Castle', things:'royal cushions', spots:[
+    {e:'🪞', n:'mirror', clue:'shows you your own face'}, {e:'🛡️', n:'shield', clue:'a knight holds to stay safe'}, {e:'👑', n:'crown', clue:'a princess wears on her head'}, {e:'🎹', n:'piano', clue:'has black and white keys'}]},
+  {id:'market', bg:'market', name:'the Rainbow Market', things:'fruit baskets', spots:[
+    {e:'🍎', n:'apples', clue:'is red and crunchy'}, {e:'⚖️', n:'scale', clue:'tells you how heavy things are'}, {e:'🎈', n:'balloons', clue:'floats on a string'}, {e:'🛍️', n:'bags', clue:'you carry shopping in'}]},
+];
+const SQ_RIDDLES = [
+  {q:'I have hands but cannot clap. I have a face but cannot smile. What am I?', a:['A clock','A doll','A snowman'], hint:'Think about something on the wall that tells time.'},
+  {q:'The more you take away from me, the bigger I get. What am I?', a:['A hole','A cake','A balloon'], hint:'Think about digging in the sand.'},
+  {q:'I am full of keys, but I cannot open any door. What am I?', a:['A piano','A treasure chest','A castle'], hint:'These keys make music.'},
+  {q:'I go up when the rain comes down. What am I?', a:['An umbrella','A puddle','A cloud'], hint:'You hold it over your head.'},
+  {q:'I have a neck but no head, and I wear a cap. What am I?', a:['A bottle','A giraffe','A scarf'], hint:'You drink from it.'},
+  {q:'You can catch me, but you cannot throw me. What am I?', a:['A cold','A ball','A butterfly'], hint:'Achoo!'},
+  {q:'I am tall when I am young and short when I am old. I glow in the dark. What am I?', a:['A candle','A tree','A star'], hint:'It sits on a birthday cake.'},
+];
+const SQ_ENDS = {
+  bestfriend:{ico:'💞', t:'Best Friends Forever', s:'It jumped into your Compact with a hug.'},
+  caught:    {ico:'✨', t:'A Sparkling Catch',   s:'A tricky chase and a perfect catch.'},
+  gotaway:   {ico:'💨', t:'The One That Got Away', s:'It zoomed off… this time!'},
+  homesun:   {ico:'🏡', t:'Home Before Sunset',  s:'Safe at home with time to play.'},
+  homenight: {ico:'🏮', t:'The Lantern Walk',    s:'A long walk home under the stars.'},
+  mom:       {ico:'🤗', t:'Found by Mom',        s:'A worried mom and the biggest hug.'},
+  friends:   {ico:'🎉', t:'Everyone Is Invited', s:'The trickster came to the party.'},
+  saved:     {ico:'🌟', t:'The Jewel Star Shines', s:'You won the Jewel Star back.'},
+  silly:     {ico:'🪩', t:'The Silliest Party',  s:'No star? No problem!'},
+};
+const SQ_CROWNS = { kind:{ico:'💖', t:'Kind Heart'}, brave:{ico:'⚡', t:'Brave Star'}, clever:{ico:'💡', t:'Clever Spark'} };
+
+/* ---------- state + helpers ---------- */
+let Q = null;                       // the story in progress (plain data, so it can be saved)
+let sqScene = null, sqLineN = 1, sqTimers = [];
+let sqSetup = {hero:'willow', partner:'Heartsping', cast:[]};
+function sqStats(){ try{ return Object.assign({played:0, ends:{}, crowns:{}}, JSON.parse(localStorage.getItem('wct-quest')) || {}); }catch(e){ return {played:0, ends:{}, crowns:{}}; } }
+function sqSaveStats(s){ try{ localStorage.setItem('wct-quest', JSON.stringify(s)); }catch(e){} }
+function sqSave(){ try{ localStorage.setItem('wct-quest-save', JSON.stringify(Q)); }catch(e){} }
+function sqLoadSave(){ try{ const q = JSON.parse(localStorage.getItem('wct-quest-save')); return q && q.v===1 && SQ_BEATS[q.cur] ? q : null; }catch(e){ return null; } }
+function sqClearSave(){ try{ localStorage.removeItem('wct-quest-save'); }catch(e){} }
+function sqClearTimers(){ sqTimers.forEach(t=>{ clearTimeout(t); clearInterval(t); }); sqTimers = []; }
+function sqLater(fn, ms){ const t = setTimeout(fn, ms); sqTimers.push(t); return t; }
+
+const qP = n=>PINGS.find(p=>p.n===n);
+const HN = ()=>SQ_HEROES[Q.hero].name;              // hero's name
+const PN = ()=>Q.partner;                           // partner ping's name
+const HV = (romi, willow)=>Q.hero==='romi' ? romi : willow;   // text that changes with the hero
+const qHas = k=>Q.items.includes(k);
+function qGive(k){ if(!qHas(k)) Q.items.push(k); }
+function qTake(k){ Q.items = Q.items.filter(x=>x!==k); }
+function qGain(trait, n){ Q[trait] += (n||1); Q._pop = trait; }
+function qSun(n){ Q.sun = Math.max(0, Q.sun - (n||1)); }
+function qMood(n){ Q.mood += n; }
+function qPal(n){ if(!Q.pals.includes(n) && n!==Q.partner) Q.pals.push(n); }
+function qLog(t){ Q.log.push(t); }
+function qNpc(filter){
+  const taken = new Set([Q.partner, Q.target, Q.villain, ...Q.pals, ...Q.used]);
+  let pool = PINGS.filter(p=>!taken.has(p.n) && p.g!=='villain' && IMAGE_MANIFEST[p.n] && (!filter || filter(p)));
+  if(!pool.length) pool = PINGS.filter(p=>!taken.has(p.n));
+  const p = pick(pool); Q.used.push(p.n); return p.n;
+}
+const say = (who, t)=>({who, t});
+function qBuddy(){ return Q.buddy ? SQ_CAST[Q.buddy] : null; }
+// a line from the travel buddy for this moment (or nothing) — spread it into a lines array
+function bud(cue, always){
+  const b = qBuddy(); if(!b || !b.lines[cue] || (!always && Math.random() > .55)) return [];
+  return [say(b.id, pick(b.lines[cue]))];
+}
+const greet = ()=>HV('“Princess Romi! Thank goodness you are here!”', '“You must be Willow! Romi told us about you!”');
+// actor on the stage: who = a Teenieping name, 'romi', a cast id, or any emoji
+function A(who, x, s, anim, o){ return Object.assign({who, x, s:s||20, anim:anim||'bob'}, o||{}); }
+function qCrew(extra){   // partner (and buddy) standing on the left, plus anything else
+  const list = [A(PN(), 14, 17)];
+  if(Q.buddy) list.push(A(Q.buddy, 29, 12));
+  return list.concat(extra || []);
+}
+
+/* ---------- rendering ---------- */
+function sqFace(who, cls){
+  if(qP(who)) return badgeHTML(qP(who));
+  if(who==='romi') return `<span class="face"><img src="${SQ_ROMI_IMG}" alt="Romi"></span>`;
+  const c = SQ_CAST[who];
+  return `<span class="face">${c ? (c.img ? `<img src="${escAttr(c.img)}" alt="">` : c.face) : esc(who)}</span>`;
+}
+function sqWhoName(who){ return who==='romi' ? 'Romi' : SQ_CAST[who] ? SQ_CAST[who].name : who; }
+function sqActorHTML(a){
+  const p = qP(a.who), c = SQ_CAST[a.who];
+  const img = p ? IMAGE_MANIFEST[p.n] : a.who==='romi' ? SQ_ROMI_IMG : c && c.img;
+  const inner = img ? `<img src="${escAttr(img)}" alt="${escAttr(sqWhoName(a.who))}">`
+    : `<span class="e" style="font-size:${a.s*.8}cqw">${p ? esc(p.m) : c ? c.face : esc(a.who)}</span>`;
+  const w = a.who==='romi' ? a.s*.55 : a.s;
+  return `<div class="sq-actor a-${a.anim}${a.flip?' flip':''}" style="left:${a.x}%; bottom:${a.y==null?7:a.y}%; width:${w}cqw">${inner}</div>`;
+}
+function sqStageHTML(sc){
+  const bg = sqBg(sc.bg);
+  const tint = bg.indoor || Q.sun >= 3 ? '' : `<div class="sq-tint t${Q.sun}"></div>`;
+  return `<div class="sq-stage" id="sqStage">
+    <div class="sq-bg" style="background:${bg.css}"></div>
+    ${(sc.decor || bg.decor || []).map(d=>`<span class="sq-decor" style="left:${d[1]}%; top:${d[2]}%; font-size:${d[3]}cqw">${d[0]}</span>`).join('')}
+    ${tint}${sc.fx==='rain' ? '<div class="sq-rain"></div>' : ''}
+    <div id="sqActors">${(sc.actors || []).map(sqActorHTML).join('')}</div>
+    ${sc.extra || ''}<div id="sqGameLayer"></div>
+    ${sc.cap ? `<div class="sq-caption">${sc.cap}</div>` : ''}
+  </div>`;
+}
+function sqHudHTML(){
+  const tr = (k, ico)=>`<span class="sq-trait${Q._pop===k?' pop':''}">${ico} ${Q[k]}</span>`;
+  const sunTitle = ['Night time','Sunset','Afternoon','Midday','Morning'][Q.sun];
+  return `<div class="sq-hud">
+    <span class="sq-sun" title="${sunTitle}">${Q.sun ? '☀️' : '🌙'} ${[0,1,2,3].map(i=>`<i class="${i < Q.sun ? 'on' : ''}"></i>`).join('')}</span>
+    ${tr('kind','💖')}${tr('brave','⚡')}${tr('clever','💡')}
+    <span class="sq-bag">${Q.items.map(k=>`<span title="${SQ_ITEMS[k].n}">${SQ_ITEMS[k].e}</span>`).join('')}</span>
+    <span class="sq-pals">${Q.pals.map(n=>badgeHTML(qP(n))).join('')}</span>
+    <button class="sq-quit" onclick="sqQuit()" aria-label="Close the story" title="Save and close">✖️</button>
+  </div>`;
+}
+function sqLineHTML(l){
+  if(typeof l === 'string') return `<p class="sq-line">${l}</p>`;
+  if(l.note) return `<p class="sq-line note">${l.note}</p>`;
+  return `<div class="sq-talk">${sqFace(l.who)}<div class="sq-bubble"><span class="who">${esc(sqWhoName(l.who))}</span>${l.t}</div></div>`;
+}
+function sqShow(sc){
+  sqClearTimers();
+  if(sc.bg === undefined && sqScene){           // a follow-up scene keeps the same stage unless it says otherwise
+    sc.bg = sqScene.bg; sc.decor = sc.decor || sqScene.decor;
+    if(sc.actors === undefined) sc.actors = sqScene.actors;
+    if(sc.fx === undefined) sc.fx = sqScene.fx;
+  }
+  sc.lines = (sc.lines || []).flat().filter(Boolean);
+  sc.choices = sc.choices && sc.choices.filter(Boolean);
+  sqScene = sc; sqLineN = 1;
+  $('sqBody').innerHTML = sqHudHTML() + sqStageHTML(sc) + `<div class="sq-book" id="sqBook"></div>`;
+  Q._pop = null;
+  sqDrawBook();
+  $('quest').scrollIntoView({block:'start'});
+}
+function sqDrawBook(){
+  const sc = sqScene, book = $('sqBook');
+  let h = sc.lines.slice(0, sqLineN).map(sqLineHTML).join('');
+  if(sqLineN < sc.lines.length){
+    h += `<button class="sq-more" onclick="sqMore()">Keep reading ▸</button>`;
+  } else if(sc.game){
+    h += `<div id="sqGameUI"></div>`;
+  } else if(sc.choices && sc.choices.length){
+    h += `<div class="sq-ask">${sc.ask || 'What do you do?'}</div><div class="sq-choices">` + sc.choices.map((c,i)=>
+      `<button class="sq-choice${c.lock?' locked':''}" ${c.lock ? 'disabled' : `onclick="sqChoose(${i})"`}>${c.ico ? `<span class="ico">${c.ico}</span>` : ''}<span>${c.t}</span>${c.lock ? `<span class="tag">🔒 ${c.lock}</span>` : c.tag ? `<span class="tag">${c.tag}</span>` : ''}</button>`).join('') + `</div>`;
+  } else {
+    h += `<button class="bigbtn" style="width:100%; margin-top:4px" onclick="sqContinue()">${sc.btn || 'Keep going ▸'}</button>`;
+  }
+  book.innerHTML = h;
+  if(sqLineN >= sc.lines.length && sc.game) SQ_GAMES[sc.game.type](sc.game);
+  const last = book.lastElementChild;
+  if(sqLineN > 1 && last){ const r = last.getBoundingClientRect(); if(r.bottom > innerHeight - 20) window.scrollBy({top: r.bottom - innerHeight + 40}); }
+}
+function sqMore(){ sqLineN++; sqDrawBook(); }
+function sqChoose(i){
+  const c = sqScene.choices[i]; if(!c || c.lock) return;
+  const r = c.go();
+  if(r) sqShow(r); else sqAdvance();
+}
+function sqContinue(){ const sc = sqScene; if(sc.then){ const r = sc.then(); if(r) return sqShow(r); } sqAdvance(); }
+function sqAdvance(){
+  const id = Q.queue.shift() || 'end';
+  Q.cur = id; sqSave(); sqScene = null;
+  const sc = SQ_BEATS[id](); if(sc) sqShow(sc);
+}
+function sqQuit(){ sqClearTimers(); sqCover(); toast('📖 Your story is saved. Come back any time!', 3000); }
+
+/* ---------- mini-games ---------- */
+const SQ_GAMES = {
+  // tap the right hiding spot (the clue is in the story text)
+  search(g){
+    let tries = 0;
+    $('sqGameLayer').innerHTML = `<div class="sq-spots">${g.spots.map((s,i)=>`<button class="sq-spot" onclick="sqSpot(${i})">${s.e}<small>${esc(s.n)}</small></button>`).join('')}</div>`;
+    $('sqGameUI').innerHTML = `<div class="sq-ask">Tap the hiding place in the picture!</div>`;
+    window.sqSpot = i=>{
+      const el = document.querySelectorAll('.sq-spot')[i];
+      if(i === g.answer){
+        el.classList.add('yes'); document.querySelectorAll('.sq-spot').forEach(b=>b.disabled = true);
+        sqLater(()=>sqShow(g.done(tries)), 900);
+      } else {
+        tries++; el.classList.add('no');
+        $('sqGameUI').innerHTML = `<div class="sq-ask">${tries===1 ? 'Nothing there! Read the clue one more time.' : 'Not there either. Which one matches the clue?'}</div>`;
+      }
+    };
+  },
+  // tap the hopping Teenieping `need` times before it gets away
+  catch(g){
+    const spots = [[18,10],[50,30],[82,10],[34,48],[66,48]];
+    const p = qP(g.ping), img = IMAGE_MANIFEST[g.ping];
+    $('sqActors').innerHTML = '';
+    $('sqGameUI').innerHTML = `<div class="sq-ask">Tap ${esc(g.ping)} ${g.need} times with your Compact before it hops away!</div><button class="bigbtn" style="width:100%" onclick="sqCatchGo()">Ready… GO! ▸</button>`;
+    window.sqCatchGo = ()=>{
+      let hits = 0, hops = g.hops, cur = 1, over = false;
+      $('sqGameUI').innerHTML = `<div class="sq-ask">Catch! Teenieping!</div>`;
+      $('sqGameLayer').innerHTML = `<div class="sq-meter" id="sqMeter"></div><button class="sq-runner" id="sqRunner" style="left:50%; bottom:30%">${img ? `<img src="${escAttr(img)}" alt="">` : `<span class="e">${esc(p.m)}</span>`}</button>`;
+      const meter = ()=>{ $('sqMeter').innerHTML = `✨ ${hits}/${g.need} &nbsp; 🏃 ${hops}`; };
+      const finish = win=>{ if(over) return; over = true; sqClearTimers(); sqLater(()=>sqShow(g.done(win)), 500); };
+      meter();
+      $('sqRunner').addEventListener('pointerdown', e=>{
+        e.preventDefault(); if(over) return;
+        hits++; meter(); burstHearts();
+        e.currentTarget.classList.remove('hit'); void e.currentTarget.offsetWidth; e.currentTarget.classList.add('hit');
+        if(hits >= g.need) finish(true);
+      });
+      const iv = setInterval(()=>{
+        if(over) return;
+        hops--; meter();
+        if(hops <= 0) return finish(false);
+        let n; do{ n = Math.floor(Math.random()*spots.length); }while(n === cur);
+        cur = n; const r = $('sqRunner'); r.style.left = spots[n][0]+'%'; r.style.bottom = spots[n][1]+'%';
+      }, g.speed);
+      sqTimers.push(iv);
+    };
+  },
+  // watch the notes light up, then tap them back in order
+  echo(g){
+    const pads = [['🎵','#FF8FBE'],['🎶','#7FD3F0'],['🔔','#FFD06A'],['🥁','#B79BFF']];
+    const seq = Array.from({length:g.len}, ()=>Math.floor(Math.random()*4));
+    let at = 0, listening = false, triesLeft = 2;
+    $('sqActors').innerHTML = '';
+    $('sqGameLayer').innerHTML = `<div class="sq-pads">${pads.map((p,i)=>`<button class="sq-padbtn" style="background:${p[1]}" onclick="sqPad(${i})">${p[0]}</button>`).join('')}</div>`;
+    const btns = ()=>document.querySelectorAll('.sq-padbtn');
+    const flash = i=>{ const b = btns()[i]; if(!b) return; b.classList.add('lit'); sqLater(()=>b.classList.remove('lit'), 380); };
+    const playSeq = ()=>{
+      listening = false; at = 0;
+      $('sqGameUI').innerHTML = `<div class="sq-ask">Watch carefully…</div>`;
+      seq.forEach((n,k)=>sqLater(()=>flash(n), 600 + k*700));
+      sqLater(()=>{ listening = true; $('sqGameUI').innerHTML = `<div class="sq-ask">Your turn! Tap the same ${g.len} notes in order.</div>`; }, 600 + seq.length*700);
+    };
+    window.sqPad = i=>{
+      if(!listening) return;
+      flash(i);
+      if(i !== seq[at]){
+        listening = false; triesLeft--;
+        if(triesLeft <= 0) return sqLater(()=>sqShow(g.done(false)), 600);
+        $('sqGameUI').innerHTML = `<div class="sq-ask">Oops! One more try — watch again.</div>`;
+        return sqLater(playSeq, 1100);
+      }
+      at++;
+      if(at >= seq.length){ listening = false; sqLater(()=>sqShow(g.done(true)), 700); }
+    };
+    $('sqGameUI').innerHTML = `<button class="bigbtn" style="width:100%" onclick="this.remove(); sqEchoGo()">I am ready to listen ▸</button>`;
+    window.sqEchoGo = playSeq;
+  },
+  // type a 2-digit code worked out from the picture
+  code(g){
+    let typed = '', wrong = 0;
+    const draw = msg=>{
+      $('sqGameUI').innerHTML = `<div class="sq-ask">${msg || 'Type the secret code.'}</div>
+        <div class="sq-code">${[0,1].map(i=>`<span class="d">${typed[i] || ''}</span>`).join('')}</div>
+        <div class="sq-keys">${[1,2,3,4,5,6,7,8,9,0].map(n=>`<button onclick="sqKey(${n})">${n}</button>`).join('')}</div>`;
+    };
+    window.sqKey = n=>{
+      typed += n; draw();
+      if(typed.length < 2) return;
+      if(typed === g.code) return sqLater(()=>sqShow(g.done(wrong)), 500);
+      wrong++; typed = '';
+      sqLater(()=>draw(wrong >= 2 ? g.hint : 'Bzzt! That is not it. Count again, slowly.'), 450);
+    };
+    draw();
+  },
+  // pick the right card (reading carefully matters)
+  cards(g){
+    let tries = 0;
+    $('sqGameUI').innerHTML = `<div class="sq-ask">${g.ask}</div><div class="sq-cards">${g.cards.map((c,i)=>`<button class="sq-card" onclick="sqCard(${i})"><div class="art">${c}</div></button>`).join('')}</div>`;
+    window.sqCard = i=>{
+      const el = document.querySelectorAll('.sq-card')[i];
+      if(i === g.answer){ el.classList.add('yes'); return sqLater(()=>sqShow(g.done(tries)), 800); }
+      tries++; el.classList.add('no');
+      if(tries >= 2) sqLater(()=>sqShow(g.done(tries)), 700);
+    };
+  },
+};
+// the shared "Catch!" finale — earlier choices make it easier or harder
+function qCatchGame(ping, hard, done){
+  const need = Q.brave >= 2 ? 2 : 3;
+  const speed = (hard ? 800 : 1050) + (Q.clever >= 2 ? 200 : 0);
+  const perks = [];
+  if(Q.brave >= 2) perks.push('Your brave heart makes your Compact glow extra bright. You only need <b>2</b> taps!');
+  if(Q.clever >= 2) perks.push('Your clever eyes spot the pattern in its hops. It seems a little slower!');
+  return {perks, game:{type:'catch', ping, need, speed, hops: hard ? 9 : 11, done}};
+}
+
+/* ---------- the beats ---------- */
+const SQ_JOURNEYS = ['tree','bridge','market','riddle','rain','cave','lostitem','prank','echo','hungry'];
+const SQ_BEATS = {
+
+  /* ===== travel encounters (any story can use these) ===== */
+  tree(){
+    const n = qNpc();
+    return { bg:'forest', actors:qCrew([A(n, 70, 16, 'shake', {y:46})]), lines:[
+      `On the way, you hear a tiny voice from high above. “H-help! Up here!”`,
+      `It is <b>${n}</b>, the Teenieping of ${qP(n).e}. It climbed a tall tree to look at the clouds, and now it is too scared to climb down.`,
+      say(PN(), 'Oh dear. Helping will take some time… but it looks so frightened.'),
+      ...bud('scared') ],
+      choices:[
+        {ico:'🧗', t:'Climb up the tree and carry it down.', tag:'⏳ slow', go(){ qGain('brave'); qSun(); qPal(n); qLog(`You climbed a tall tree to rescue ${n}.`);
+          return {actors:qCrew([A(n, 60, 16, 'hop')]), lines:[`Branch by branch, you climb. Don't look down! You tuck ${n} under your arm and climb back to the ground.`, say(n, 'You are the bravest! I am coming with you. Maybe I can help YOU next time.'), {note:`${n} joined your team!`}]}; }},
+        {ico:'🍃', t:'Make a big, soft pile of leaves and tell it how to climb down, one step at a time.', tag:'⏳ slow', go(){ qGain('clever'); qSun(); qPal(n); qLog(`You talked ${n} down from a tree, step by step.`);
+          return {actors:qCrew([A(n, 60, 16, 'hop')]), lines:[`“Left foot on the big branch. Now the right. You are doing great!” Step by step, ${n} comes down and lands — poof! — in the leaves.`, say(n, 'I did it! You are so smart. Can I come with you?'), {note:`${n} joined your team!`}]}; }},
+        {ico:'🏃', t:'Say, “I am sorry, I cannot stop right now,” and keep going.', go(){ Q.flags.left = n; qLog(`You left ${n} stuck in a tree.`);
+          return {lines:[`You hurry on. Behind you, the little voice gets quieter and quieter.`, say(PN(), 'I hope somebody else comes by soon…')]}; }},
+      ]};
+  },
+  bridge(){
+    const pal = Q.pals[0];
+    return { bg:'river', actors:qCrew(), lines:[
+      `The path stops at a rushing river. The old bridge has fallen in! Only three wet stepping stones poke out of the water.`,
+      say(PN(), 'Hmm. How do we get across?') ],
+      choices:[
+        {ico:'🦘', t:'Take a deep breath and jump from stone to stone.', go(){ qGain('brave');
+          if(qHas('rope') || Q.brave >= 2){ qLog('You hopped across the river without a splash.'); return {lines:[`Hop… hop… HOP! ${qHas('rope') ? 'You hold the rope tight for balance.' : 'Your brave heart keeps your feet steady.'} You land on the other side, perfectly dry.`, ...bud('cheer')]}; }
+          const lost = Q.items[0]; if(lost) qTake(lost); qLog('You slipped into the river — splash!');
+          return {lines:[`Hop… hop… SPLASH! The last stone is slippery. You sit down in the cold water with a bump.`, lost ? `Oh no — your ${SQ_ITEMS[lost].n} ${SQ_ITEMS[lost].e} floats away down the river!` : `You are soaked, but you are laughing too hard to care.`, ...bud('joke', true)]}; }},
+        {ico:'🪵', t:'Look around for logs and build a little bridge.', tag:'⏳ slow', go(){ qGain('clever'); qSun(); qLog('You built your own bridge out of logs.');
+          return {lines:[`You find three logs and lay them side by side. It takes a while, but your bridge is strong. You walk across like royalty.`, say(PN(), 'Now everyone who comes after us can cross, too!')]}; }},
+        pal && {ico:'🤝', t:`Ask ${pal} for help.`, go(){ qGain('kind'); qLog(`${pal} helped you cross the river.`);
+          return {actors:qCrew([A(pal, 60, 16, 'hop')]), lines:[say(pal, `Leave it to me! This is the power of ${qP(pal).e}!`), `${pal} zooms in a circle. A shimmering path of light appears across the water, and you all skip over it.`, `Helping ${pal} earlier was a very good idea.`]}; }},
+        {ico:'🚶', t:'Walk the long way around.', tag:'⏳ slow', go(){ qSun(); qGive('lantern'); qLog('You took the long way around the river.');
+          return {lines:[`The long path takes a lot of time. But halfway along, you find an old lantern hanging on a branch. It still works!`, {note:'You got a lantern 🏮 — good for dark places.'}]}; }},
+      ]};
+  },
+  market(){
+    const n = qNpc();
+    const opts = shuffle(['cookie','lantern','rope','ribbon']).slice(0,3);
+    const about = {cookie:'A fresh cookie. Nobody can stay grumpy with a cookie.', lantern:'A little lantern. It makes dark places bright.', rope:'A strong rope. Good for climbing and balancing.', ribbon:'A shiny ribbon. A pretty present for someone.'};
+    return { bg:'market', actors:qCrew([A(n, 68, 20)]), lines:[
+      `You pass a little stall at the Rainbow Market. <b>${n}</b> waves you over.`,
+      say(n, `${greet().replace(/“|”/g,'')} Take one thing for your trip. Only one! Choose wisely.`),
+      ...bud('idea') ],
+      ask:'Read each one. Which will you take?',
+      choices: opts.map(k=>({ico:SQ_ITEMS[k].e, t:about[k], go(){ qGive(k); qLog(`You chose the ${SQ_ITEMS[k].n} at the market.`);
+        return {lines:[`You tuck the ${SQ_ITEMS[k].n} ${SQ_ITEMS[k].e} safely into your bag.`, say(n, 'A fine choice. I wonder when you will need it…')]}; }})) };
+  },
+  riddle(){
+    const r = pick(SQ_RIDDLES), n = qNpc();
+    const ans = shuffle(r.a);
+    return { bg:'meadow', actors:qCrew([A(n, 70, 18), A('🪧', 86, 14, 'bob')]), lines:[
+      `The path splits in two. A sign stands in the middle, and <b>${n}</b> is sitting on top of it.`,
+      say(n, 'Answer my riddle and I will show you the short path. Get it wrong, and you take the long one!'),
+      say(n, `<b>${r.q}</b>`) ],
+      ask:'What is the answer?',
+      choices: ans.map(a=>({ico:'❓', t:a, go(){
+        if(a === r.a[0]){ qGain('clever'); qLog(`You solved ${n}'s riddle.`); return {lines:[say(n, `${a}! Yes! Clever, clever. This way — it is much faster.`), ...bud('cheer')]}; }
+        qSun(); qGive('ribbon'); qLog(`You got ${n}'s riddle wrong and took the long path.`);
+        return {lines:[say(n, `Not quite! It was “${r.a[0].toLowerCase()}.” ${r.hint} Off you go, the long way!`), `The long path winds on and on. But look — a shiny ribbon is caught on a bush. You take it with you.`, {note:'You got a ribbon 🎀.'}]}; }}))
+        .concat(Q.buddy ? [{ico:'💬', t:`Ask ${qBuddy().name} for a hint.`, go(){ return Object.assign(SQ_BEATS._riddleHint(r, n, ans), {}); }}] : []) };
+  },
+  _riddleHint(r, n, ans){
+    return { lines:[say(Q.buddy, `Hmm… ${r.hint}`), say(n, `<b>${r.q}</b>`)], ask:'What is the answer?',
+      choices: ans.map(a=>({ico:'❓', t:a, go(){
+        if(a === r.a[0]){ qGain('clever'); qLog(`You solved ${n}'s riddle with a little help.`); return {lines:[say(n, `${a}! Yes! This way — it is much faster.`)]}; }
+        qSun(); qLog(`You got ${n}'s riddle wrong and took the long path.`);
+        return {lines:[say(n, `Not quite! It was “${r.a[0].toLowerCase()}.” Off you go, the long way!`)]}; }})) };
+  },
+  rain(){
+    const n = qNpc();
+    const clue = SQ_PLOTS[Q.plot].clue();
+    return { bg:'forest', fx:'rain', actors:qCrew([A(n, 66, 18, 'sad'), A('🍃', 66, 30, 'bob', {y:40})]), lines:[
+      `Plip. Plop. PLOP! Rain pours down. You duck under a giant leaf — and find you are not alone.`,
+      `<b>${n}</b> is sitting there with a very long face.`,
+      ...bud('joke') ],
+      choices:[
+        {ico:'👂', t:'Ask, “Are you okay?” and listen to the whole answer.', go(){ qGain('kind'); Q.flags.clue = clue.know; qLog(`You listened to ${n} in the rain and learned a secret.`);
+          return {lines:[say(n, 'The rain ruined my picnic. And nobody asked how I was… until you.'), `You listen until the whole sad story is told. ${n} sits up a little taller.`, say(n, `Thank you for listening. Here is something that might help you: <b>${clue.text}</b>`), {note:'Remember this clue! You might need it later.'}]}; }},
+        {ico:'🤪', t:'Tell your very best joke to cheer it up.', go(){ qPal(n); qLog(`You made ${n} laugh in the rain.`);
+          return {actors:qCrew([A(n, 66, 18, 'hop')]), lines:[`“What do you call a Teenieping in the rain? A DRIP-ping!”`, `${n} snorts. Then giggles. Then rolls on the ground laughing.`, say(n, 'That is SO bad. I love it. I am coming with you!'), {note:`${n} joined your team!`}]}; }},
+        {ico:'🏃', t:'Run through the rain. There is no time to wait!', go(){ qGain('brave'); qLog('You ran on through the pouring rain.');
+          return {actors:qCrew(), lines:[`You pull your collar up and dash into the rain. Splish, splash, splosh! You are dripping wet, but you did not lose any time.`, say(PN(), 'Achoo! …Worth it?')]}; }},
+        {ico:'⏳', t:'Sit quietly and wait for the rain to stop.', tag:'⏳ slow', go(){ qSun(); qLog('You waited out the rain.');
+          return {fx:null, lines:[`You sit and watch the rain. Drip… drip… At last the sun peeks out, and a rainbow stretches across the sky.`, `${n} gives you a small wave as you leave.`]}; }},
+      ]};
+  },
+  cave(){
+    return { bg:'cave', actors:qCrew(), lines:[
+      `A dark cave cuts right through the hill. It would be a great shortcut… but it is black as night inside.`,
+      say(PN(), 'I c-can\'t see my own paws in there.'),
+      ...bud('scared') ],
+      choices:[
+        qHas('lantern') ? {ico:'🏮', t:'Light your lantern and walk through.', go(){ qGive('gem'); qLog('Your lantern lit the way through the dark cave.');
+          return {lines:[`Click! Warm light fills the cave. The walls sparkle like a thousand stars. On the floor, something glitters — a little gem!`, {note:'You got a gem 💎. Having that lantern really paid off.'}]}; }}
+          : {ico:'🏮', t:'Light a lantern and walk through.', lock:'needs 🏮', go(){}},
+        {ico:'⚡', t:`Hold ${PN()}'s paw and walk into the dark.`, go(){ qGain('brave'); qLog('You walked through the dark cave, hand in paw.');
+          return {lines:[`One step. Two steps. Something flutters past your ear — just a sleepy bat. You keep walking, and soon you see daylight again.`, say(PN(), 'We did it! I was only a LITTLE scared.')]}; }},
+        {ico:'🎵', t:'Sing a loud song to find out how big the cave is.', go(){ qGain('clever'); qLog('You sang your way through the dark cave.');
+          return {lines:[`“LA LA LAAA!” Your voice bounces back — laaa… laaa… The echo tells you where the walls are. You follow the sound all the way through.`, ...bud('cheer')]}; }},
+        {ico:'🚶', t:'No thank you. Walk around the hill instead.', tag:'⏳ slow', go(){ qSun(); qLog('You walked the long way around the cave.');
+          return {bg:'meadow', lines:[`You walk all the way around the hill. It takes a long time, but the flowers are pretty.`]}; }},
+      ]};
+  },
+  lostitem(){
+    const n = qNpc();
+    return { bg:'meadow', actors:qCrew([A('🔔', 62, 9, 'shake')]), lines:[
+      `Something shiny is lying in the grass. It is a little golden bell. A tag on it says: <b>“This bell belongs to ${n}.”</b>`,
+      say(PN(), 'What a pretty bell. What should we do with it?') ],
+      choices:[
+        {ico:'🔍', t:`Go and look for ${n} to give it back.`, tag:'⏳ slow', go(){ qGain('kind'); qSun(); qGive('cookie'); qPal(n); qLog(`You found ${n} and gave back the lost bell.`);
+          return {actors:qCrew([A(n, 66, 18, 'hop')]), lines:[`You search behind every bush. At last you find ${n}, looking everywhere and sniffling.`, say(n, 'My bell! My grandma gave me that bell! Thank you, thank you!'), `${n} gives you a cookie and decides to come along.`, {note:`You got a cookie 🍪, and ${n} joined your team!`}]}; }},
+        {ico:'🎒', t:'Put the bell in your bag. It might be useful.', go(){ qGive('bell'); Q.flags.bell = n; Q.queue.splice(Math.max(0, Q.queue.findIndex(id=>!SQ_JOURNEYS.includes(id))), 0, 'bellback'); qLog(`You kept a bell that belonged to ${n}.`);
+          return {actors:qCrew(), lines:[`The bell goes ting-a-ling as you drop it into your bag.`, say(PN(), 'Hmm. I wonder if someone is missing it.')]}; }},
+        {ico:'📝', t:'Hang the bell on a branch with a note, so its owner can find it.', go(){ qGain('clever'); qLog(`You left ${n}'s bell where it could be found.`);
+          return {actors:qCrew([A('🔔', 62, 9, 'bob', {y:50})]), lines:[`You hang the bell up high where it catches the light. Your note says: “FOUND! Is this yours, ${n}?”`, `That was quick AND kind.`]}; }},
+      ]};
+  },
+  bellback(){
+    const n = Q.flags.bell;
+    if(!qHas('bell')) return { bg:'meadow', actors:qCrew(), lines:[`You think about the little bell that floated away down the river. You hope ${n} finds it someday.`] };
+    return { bg:'meadow', actors:qCrew([A(n, 68, 18, 'sad')]), lines:[
+      `A sad little Teenieping is searching the path ahead. It is <b>${n}</b>.`,
+      say(n, 'Excuse me… have you seen a golden bell? My grandma gave it to me. I have looked everywhere.'),
+      `The bell in your bag suddenly feels very heavy.` ],
+      choices:[
+        {ico:'🔔', t:'“I have it. I am sorry I kept it.” Give it back.', go(){ qTake('bell'); qGain('kind'); qPal(n); qLog(`You said sorry and gave ${n}'s bell back.`);
+          return {actors:qCrew([A(n, 68, 18, 'hop')]), lines:[say(n, 'You found it! And you told the truth. That is what matters.'), `${n} hugs the bell, then hugs you.`, {note:`${n} joined your team!`}]}; }},
+        {ico:'🤐', t:'Say nothing and walk past.', go(){ Q.flags.rang = true; qMood(-1); qLog(`You hid ${n}'s bell… and it rang.`);
+          return {lines:[`You tiptoe past. TING-A-LING! The bell rings inside your bag. ${n} stares at you with big, hurt eyes.`, `Your cheeks burn. You hand the bell over, but ${n} walks away without a word.`, say(PN(), 'Oh… that did not feel good at all.')], then(){ qTake('bell'); }}; }},
+      ]};
+  },
+  prank(){
+    const vs = PINGS.filter(p=>p.g==='villain' && p.n!==Q.villain && IMAGE_MANIFEST[p.n]);
+    const v = pick(vs).n;
+    return { bg:'forest', actors:qCrew([A(v, 70, 20, 'bob'), A('🪧', 88, 13, 'shake')]), lines:[
+      `A Teenieping in a dark cloak is standing by a brand-new sign. The paint is still wet.`,
+      say(v, 'Oh, hello! Looking for a shortcut? Take my super-safe, definitely-not-a-trap path. It is right behind this big net. I mean… this big NOTHING.'),
+      `That is <b>${v}</b>, a famous troublemaker!`,
+      ...bud('idea') ],
+      choices:[
+        {ico:'🚶', t:'A shortcut sounds great! Take the path.', go(){ qSun(); qLog(`You walked right into ${v}'s net.`);
+          return {actors:qCrew([A(v, 70, 20, 'hop'), A('🕸️', 20, 40, 'shake', {y:2})]), lines:[`WHOOSH! A net scoops you up and you swing from a tree like a sack of potatoes.`, say(v, 'Ha ha ha! You did not read what I said very carefully, did you?'), `It takes ages to wriggle free. Next time, you will listen for the sneaky words.`]}; }},
+        {ico:'🙅', t:'“No, thank you.” Walk the other way.', go(){ qLog(`You did not fall for ${v}'s trick.`);
+          return {lines:[`You heard the words “trap” and “net.” You smile politely and go the other way.`, say(v, 'Aww. You are no fun.')]}; }},
+        {ico:'💡', t:'Say, “You go first and show me how safe it is.”', lock: Q.clever >= 1 ? null : 'needs 💡 1', go(){ qGain('clever'); qGive('map'); qLog(`You tricked ${v} into its own net.`);
+          return {actors:qCrew([A(v, 70, 20, 'shake', {y:40}), A('🕸️', 70, 44, 'shake', {y:30})]), lines:[say(v, 'Easy! You just walk right heeeeEEEERE—'), `WHOOSH! ${v} swings from its own net.`, say(v, 'Okay, okay! That was a good one. Here, take my map. You earned it.'), {note:'You got a map 🗺️.'}]}; }},
+        {ico:'💖', t:'Ask, “Why do you play tricks on everyone?”', go(){ qGain('kind'); Q.flags.vfriend = v; qLog(`You asked ${v} why it plays tricks, and it told you the truth.`);
+          return {actors:qCrew([A(v, 70, 20, 'sad')]), lines:[`${v} opens its mouth to laugh… and stops.`, say(v, 'Because… when I play tricks, at least somebody looks at me. Nobody ever asks me to play for real.'), `You promise to remember that. ${v} takes down the net without being asked.`]}; }},
+      ]};
+  },
+  echo(){
+    const n = qNpc();
+    return { bg:'meadow', actors:qCrew([A(n, 68, 19, 'hop')]), lines:[
+      `Music drifts over the hill. <b>${n}</b> is playing four magic notes that glow in the air.`,
+      say(n, 'I LOVE echo games! I play a tune, you play it back. Want to try? If you get it right, I will give you a present!') ],
+      choices:[
+        {ico:'🎶', t:'“Yes! Let\'s play!”', go(){ return { lines:[`${n} claps. “Watch the notes light up. Then tap them in the same order!”`],
+          game:{type:'echo', len: 3 + (Q.clever >= 2 ? 1 : 0), done(win){
+            if(win){ qGive('bell'); qPal(n); qLog(`You played ${n}'s tune back perfectly.`); return {actors:qCrew([A(n, 68, 19, 'hop')]), lines:[say(n, 'PERFECT! You have such good ears. Here is a bell — and I am coming with you!'), {note:`You got a bell 🔔, and ${n} joined your team!`}]}; }
+            qLog(`You played an echo game with ${n}.`); return {actors:qCrew([A(n, 68, 19, 'bob')]), lines:[say(n, 'So close! That was a tricky one. Thanks for playing with me anyway — that was the best part.'), ...bud('cheer', true)]}; }}}; }},
+        {ico:'🏃', t:'“Sorry, I am in a hurry.”', go(){ qLog(`You had no time for ${n}'s music game.`);
+          return {actors:qCrew([A(n, 68, 19, 'sad')]), lines:[say(n, 'Oh. Okay. Maybe next time…'), `The music sounds a little slower as you walk away.`]}; }},
+      ]};
+  },
+  hungry(){
+    const n = qNpc();
+    const spots = shuffle([{e:'🫐', n:'bush', clue:'is low and round, with blue dots'}, {e:'🌵', n:'cactus', clue:'is green and prickly'}, {e:'🍄', n:'mushroom', clue:'has a red hat with white spots'}, {e:'🌾', n:'grass', clue:'is tall, thin and yellow'}]);
+    const ai = spots.findIndex(s=>s.n==='bush');
+    return { bg:'meadow', actors:qCrew([A(n, 68, 16, 'sad')]), lines:[
+      `Grrrrowl. What was that? It is the tummy of <b>${n}</b>, who is sitting on a rock looking very wobbly.`,
+      say(n, 'I have not eaten since breakfast. I am too hungry to move.') ],
+      choices:[
+        qHas('cookie') ? {ico:'🍪', t:'Give it your cookie.', go(){ qTake('cookie'); qGain('kind'); qPal(n); qLog(`You gave your cookie to hungry ${n}.`);
+          return {actors:qCrew([A(n, 68, 16, 'hop')]), lines:[`${n} eats the cookie in three happy bites. Crumbs go everywhere.`, say(n, 'You gave me your ONLY cookie? I will not forget this. Let me come and help you!'), {note:`${n} joined your team!`}]}; }}
+          : {ico:'🍪', t:'Give it a cookie.', lock:'needs 🍪', go(){}},
+        {ico:'🫐', t:'Look for berries nearby.', go(){ return { actors:[], lines:[say(PN(), 'Blueberries are safe to eat. They grow on something low and round, with blue dots.'), `<b>Clue:</b> Find the plant that ${spots[ai].clue}.`],
+          game:{type:'search', spots, answer:ai, done(tries){ qGain('clever'); qPal(n); qLog(`You found berries for hungry ${n}.`);
+            return {actors:qCrew([A(n, 68, 16, 'hop')]), lines:[`You fill your hands with fat blueberries${tries ? ' (after a prickly mistake or two)' : ''}. ${n} gobbles them up and turns a little bit blue.`, say(n, 'Yum! Thank you! I am coming with you.'), {note:`${n} joined your team!`}]}; }}}; }},
+        {ico:'🏃', t:'“I hope you find some food soon!” Keep walking.', go(){ qLog(`You walked past hungry ${n}.`);
+          return {lines:[`Grrrrowl… The sound follows you down the path.`, ...bud('idea')]}; }},
+      ]};
+  },
+
+  /* ===== STORY A: the wild Teenieping ===== */
+  a_open(){
+    const T = Q.target, cat = SQ_CATS[Q.cat], pl = SQ_PLACES.find(p=>p.id===Q.place), m = Q.flags.messenger;
+    const b = qBuddy();
+    const buddyLines = b ? [`Just then, ${b.intro[Q.hero]} runs up, out of breath.`, ...bud('join', true)] : [];
+    const intro = Q.hero==='romi'
+      ? { bg:'town', actors:[A(PN(), 22, 18), A(m, 68, 18, 'hop')], lines:[
+          `It is a bright morning in Harmony Town. You are <b>Romi</b>, princess of the Emotion Kingdom — and the best Teenieping catcher around.`,
+          `${PN()} is riding on your shoulder when <b>${m}</b> comes zooming down the street.`,
+          say(m, `Princess Romi! Come quick! Something strange is happening at ${pl.name}!`) ]}
+      : { bg:'bedroom', actors:[A('✨', 50, 22, 'spin', {y:30})], lines:[
+          `You are <b>Willow</b>. You are playing with your Catch! Compact when it starts to glow. Brighter… and brighter…`,
+          `WHOOSH! Stars spin all around you. When you open your eyes, you are standing in the middle of Harmony Town!`],
+          then(){ return { bg:'town', actors:[A('romi', 70, 30), A(PN(), 24, 18, 'hop')], lines:[
+            say('romi', `Willow! You came! I need a brave catcher today. A wild Teenieping is causing trouble at ${pl.name}, and I have to stay and guard the castle.`),
+            `<b>${PN()}</b>, the Teenieping of ${qP(PN()).e}, hops onto your shoulder.`,
+            say(PN(), 'I will be your partner! Let\'s go!'), ...buddyLines ], choices: go }; }};
+    const go = [
+      {ico:'🏃', t:'“Let\'s go! Run there right away!”', go(){ qGain('brave'); qLog('You raced straight to the trouble.');
+        return {lines:[`You run so fast that ${PN()} has to hold on to your hair.`, ...bud('cheer')]}; }},
+      {ico:'❓', t:'“Wait. Tell me what you saw first.”', go(){ qGain('clever'); Q.flags.know = true; qLog('You asked questions before rushing in.');
+        return {lines:[say(Q.hero==='romi' ? m : 'romi', `I only saw it for a second. ${cat.seen}`), `Good to know. You tuck that clue away in your mind.`]}; }},
+      {ico:'🍪', t:'“First, let me pack a snack for the trip.”', tag:'⏳ slow', go(){ qGive('cookie'); qSun(); qLog('You packed a cookie before you left.');
+        return {lines:[`You wrap a warm cookie in a napkin and put it in your bag. It took a little while, but you never know when a cookie will help.`, {note:'You got a cookie 🍪.'}]}; }},
+    ];
+    if(Q.hero==='romi'){ intro.lines.push(...buddyLines); intro.choices = go; }
+    return intro;
+  },
+  a_track(){
+    const cat = SQ_CATS[Q.cat], pl = SQ_PLACES.find(p=>p.id===Q.place);
+    const spots = shuffle(pl.spots), ai = Math.floor(Math.random()*spots.length);
+    Q.flags.spot = spots[ai].n;
+    return { bg:pl.bg, actors:qCrew(), cap:pl.name.replace(/^the /,''), lines:[
+      `You reach ${pl.name}. Oh no! ${cat.mischief(pl.things)}`,
+      say(PN(), 'The wild Teenieping must be hiding close by. Look for clues!'),
+      Q.sun === 0 && !qHas('lantern') ? `It is dark now, and hard to see. You look very, very carefully.` : null,
+      Q.sun === 0 && qHas('lantern') ? `It is dark now, but your lantern 🏮 lights up every corner.` : null ],
+      then(){ return { actors:[], lines:[`<b>Clue:</b> Tiny footprints lead to something that <b>${spots[ai].clue}</b>.`],
+        game:{type:'search', spots, answer:ai, done(tries){ if(tries >= 2) qSun(); if(!tries) qGain('clever'); return SQ_BEATS.a_meet(tries); }}}; }};
+  },
+  a_meet(tries){
+    const T = Q.target, p = qP(T), cat = SQ_CATS[Q.cat];
+    if(Q.kind >= 2) qMood(1);
+    const kinds = shuffle(Object.keys(SQ_APPROACH));
+    const react = k=>{
+      const ap = SQ_APPROACH[k]; Q.flags.tried = k;
+      if(k === cat.right){ qMood(2); qLog(`You ${ap.log}, and ${T} began to trust you.`); return [cat.rightTxt(T), ...bud('cheer')]; }
+      if(k === cat.ok){ qMood(1); qLog(`You ${ap.log}. ${T} came a little closer.`); return [`${T} tilts its head. That helped a little. It takes one small step toward you.`]; }
+      qMood(-1); qLog(`You ${ap.log}, but that was not what ${T} needed.`); return [ap.wrong(T), say(PN(), 'Hmm. Look closely at how it is acting. What does it need?')];
+    };
+    const step2 = lines=>({ actors:qCrew([A(T, 66, 21, Q.mood >= 2 ? 'hop' : cat.anim)]), lines, ask:'What now?', choices:[
+      {ico:'💬', t:'Ask kindly, “Why did you do all this?”', go(){ qGain('kind'); qMood(1); qLog(`You asked ${T} why it made the mess.`);
+        return {lines:[say(T, cat.why), `You nod. Now you understand.`], then:()=>SQ_BEATS.a_catch()}; }},
+      {ico:'🧹', t:'“Let\'s clean up together. I will help you.”', tag:'⏳ slow', go(){ qGain('kind'); qMood(1); qSun(); Q.flags.cleaned = true; qLog(`You and ${T} cleaned up the mess together.`);
+        return {lines:[`Side by side, you put everything back. It is slow work, but ${T} hums a little tune while you tidy.`], then:()=>SQ_BEATS.a_catch()}; }},
+      {ico:'✨', t:'Hold up your Compact right now!', go(){ qGain('brave'); qLog('You held up your Compact.'); return SQ_BEATS.a_catch(); }},
+    ]});
+    return { actors:qCrew([A(T, 66, 21, cat.anim)]), lines:[
+      `There! Hiding by the ${Q.flags.spot} is <b>${T}</b>, the Teenieping of ${p.e}!`,
+      pick(cat.tells),
+      Q.kind >= 2 ? `${T} sniffs the air. It can tell you have been kind to others today.` : null,
+      Q.flags.know ? {note:`You remember what you were told: “${cat.seen}”`} : null,
+      Q.flags.clue === 'a' ? {note:`You remember the clue from the rain: “${cat.hint}”`} : null ],
+      ask:'Read how it is acting. How will you make friends?',
+      choices: kinds.map(k=>({ico:SQ_APPROACH[k].ico, t:SQ_APPROACH[k].t, go(){ return step2(react(k)); }}))
+        .concat([
+          qHas('cookie') && {ico:'🍪', t:'Hold out your cookie.', go(){ qTake('cookie'); qMood(Q.cat==='grumpy' ? 2 : 1); qLog(`You shared your cookie with ${T}.`);
+            return step2([`${T} sniffs… nibbles… and munches the whole cookie. ${Q.cat==='grumpy' ? 'It is very hard to stay grumpy with a tummy full of cookie.' : 'It licks the crumbs off its paws and looks at you with new interest.'}`]); }},
+          Q.pals.length && {ico:'🤝', t:`Let ${Q.pals[0]} say hello first.`, go(){ qMood(1); qLog(`${Q.pals[0]} helped you say hello to ${T}.`);
+            return step2([say(Q.pals[0], `Hi, ${T}! This is my friend. I was in trouble today, and ${HN()} helped me.`), `${T} looks from ${Q.pals[0]} to you. If another Teenieping trusts you, maybe it can too.`]); }},
+          Q.buddy && {ico:'💬', t:`Whisper to ${qBuddy().name}: “What do you think?”`, go(){ return { lines:[say(Q.buddy, `Look at what it is doing. ${cat.hint}`)], ask:'How will you make friends?', choices: kinds.map(k=>({ico:SQ_APPROACH[k].ico, t:SQ_APPROACH[k].t, go(){ return step2(react(k)); }})) }; }},
+        ]) };
+  },
+  a_catch(){
+    const T = Q.target;
+    if(Q.mood >= 3){
+      Q.flags.end = 'bestfriend';
+      return { actors:qCrew([A(T, 60, 24, 'hop')]), lines:[
+        `You open your Compact. Soft, sparkling light spills out.`,
+        `You do not even have to say the words. ${T} jumps into your arms, gives you a squeezy hug, and hops into the light all by itself.`,
+        say(T, 'I want to go with YOU.'), ...bud('win', true) ], btn:'The end ▸' };
+    }
+    const hard = Q.mood <= 0;
+    const g = qCatchGame(T, hard, win=>{
+      Q.flags.end = win ? 'caught' : 'gotaway';
+      return win
+        ? { actors:qCrew([A(T, 60, 22, 'spin')]), lines:[`“Catch! Teenieping!” Light swirls out of your Compact, round and round, and scoops ${T} up in a shower of sparkles. You did it!`, ...bud('win', true)], btn:'The end ▸' }
+        : { actors:qCrew([A('💨', 78, 14, 'float')]), lines:[`${T} is just too quick. With one last hop it zooms over the rooftops and is gone.`, say(PN(), `It got away… but now we know it better. Next time, we will be ready.`)], btn:'The end ▸' };
+    });
+    return { actors:qCrew([A(T, 66, 21, 'hop')]), lines:[
+      hard ? `${T} does not trust you yet. It sticks out its tongue and ZOOMS away!` : `${T} likes you a little… but it is not ready to give up the fun. It starts to hop about. Time to catch it!`,
+      ...g.perks ], game:g.game };
+  },
+
+  /* ===== STORY B: the lost little one ===== */
+  b_open(){
+    const B = Q.target, h = Q.home, b = qBuddy();
+    const doorWord = h.door[1], thingWord = h.thing[1];
+    const start = Q.hero==='romi'
+      ? [`You are <b>Romi</b>, princess of the Emotion Kingdom. You and ${PN()} are picking flowers in the meadow when you hear a tiny cry.`]
+      : [`You are <b>Willow</b>. Your Catch! Compact glows, the world spins — WHOOSH! — and you land in a sunny meadow in the Teenieping world.`,
+         `<b>${PN()}</b>, the Teenieping of ${qP(PN()).e}, pops out of the flowers. “Willow! I have been waiting for you! Listen… do you hear crying?”`];
+    return { bg:'meadow', actors:qCrew([A(B, 66, 14, 'sad')]), lines:[
+      ...start,
+      `Behind a daisy sits a very small Teenieping. It is <b>little ${B}</b>, and big tears are rolling down its cheeks.`,
+      say(B, 'I chased a butterfly… and now I do not know where my home is!'),
+      b ? `Just then, ${b.intro[Q.hero]} comes running over the hill.` : null, ...bud('join', true) ],
+      ask:'What do you do first?',
+      choices:[
+        {ico:'❓', t:'Kneel down and ask, “Can you tell me what your home looks like?”', go(){ qGain('clever'); Q.flags.told = ['door','win','thing']; qLog(`You asked little ${B} to describe its home.`);
+          return {lines:[`${B} wipes its nose and thinks hard.`, say(B, `My home has a <b>${doorWord} door</b>. It has <b>${h.win} window${h.win>1?'s':''}</b>. And there is a <b>${thingWord}</b> right next to it.`), {note:'Remember all three things! You will need them to find the right house.'}]}; }},
+        {ico:'🤗', t:'Give it a big, warm hug.', go(){ qGain('kind'); qMood(1); Q.flags.told = ['door']; qLog(`You gave little ${B} a warm hug.`);
+          return {actors:qCrew([A(B, 60, 14, 'bob')]), lines:[`You hold ${B} until the sobs turn into hiccups.`, say(B, `Hic! I feel better. My home has a <b>${doorWord} door</b>… hic… I forget the rest.`), {note:`Remember: a ${doorWord} door.`}]}; }},
+        {ico:'🤪', t:'Make your funniest face to stop the tears.', go(){ qMood(1); Q.flags.told = ['thing']; qLog(`You made little ${B} giggle.`);
+          return {actors:qCrew([A(B, 60, 14, 'hop')]), lines:[`You cross your eyes and puff out your cheeks. ${B} stares… and then giggles.`, say(B, `You look like the <b>${thingWord}</b> next to my house when the wind blows! Hee hee!`), {note:`Remember: there is a ${thingWord} next to its house.`}]}; }},
+      ]};
+  },
+  b_map(){
+    const B = Q.target;
+    const routes = {
+      forest:{ico:'🌲', t:'Through the Whispering Forest. It is the shortest way, but it is dark and spooky.', pool:['cave','tree','prank','riddle'], cost:0},
+      beach: {ico:'🏖️', t:'Along Sunny Beach. It is the longest way, but it is bright and cheerful.', pool:['echo','lostitem','bridge','hungry'], cost:1},
+      town:  {ico:'🏘️', t:'Through Harmony Town. It is a middle-sized walk, with lots of friendly faces.', pool:['market','rain','riddle','lostitem'], cost:0},
+    };
+    const svg = `<div class="sq-map"><svg viewBox="0 0 160 90"><g fill="none" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="1 5">
+      <path d="M22 70 C 40 20, 100 14, 138 26" stroke="#3F8650"/><path d="M22 70 C 60 60, 100 50, 138 26" stroke="#B07FC4"/><path d="M22 70 C 60 96, 130 84, 138 26" stroke="#3FA7D6"/></g></svg></div>`;
+    return { bg:'map', decor:[['🧭',90,16,9],['📍',13,74,9],['🏡',88,26,11],['🌲',42,24,9],['🏘️',52,56,9],['🏖️',70,84,9]], actors:[], extra:svg, lines:[
+      `${PN()} unrolls a little map. “${B}'s village is on the far side of the valley. There are three ways to get there.”`,
+      say(B, 'Please can we get home before it gets dark? I do not like the dark.'),
+      `You look up. The sun is ${Q.sun >= 4 ? 'high in the sky' : 'already sliding down'}. Every slow choice will use up daylight.` ],
+      ask:'Read each path. Which way will you go?',
+      choices: Object.keys(routes).map(k=>({ico:routes[k].ico, t:routes[k].t, go(){
+        const r = routes[k]; Q.flags.route = k; qSun(r.cost);
+        Q.queue.unshift(...shuffle(r.pool).slice(0,2));
+        qLog(`You chose the ${k==='forest' ? 'forest' : k==='beach' ? 'beach' : 'town'} path.`);
+        if(k==='forest'){ const ok = qHas('lantern') || Q.brave >= 1; if(!ok) qMood(-1); else qGain('brave');
+          return {bg:'forest', actors:qCrew([A(B, 46, 13, ok ? 'bob' : 'shake')]), lines:[`The trees close in overhead. An owl hoots. ${ok ? `You hold ${B}'s paw and march in bravely. ${B} feels safe with you.` : `${B} shivers and hides behind your leg. This path is scarier than it looked.`}`]}; }
+        if(k==='beach'){ qMood(1); return {bg:'beach', actors:qCrew([A(B, 46, 13, 'hop')]), lines:[`Waves sparkle and gulls call. ${B} chases the foam and forgets to be sad. It is a long walk, though — the sun is already moving.`]}; }
+        return {bg:'town', actors:qCrew([A(B, 46, 13, 'bob')]), lines:[`Harmony Town is busy and bright. Everyone you pass waves hello. ${B} waves back with both paws.`]}; }})) };
+  },
+  b_tired(){
+    const B = Q.target, dark = Q.sun <= 1;
+    return { bg: Q.flags.route==='beach' ? 'beach' : Q.flags.route==='forest' ? 'forest' : 'meadow', actors:qCrew([A(B, 62, 13, 'sad')]), lines:[
+      dark ? `The sky is turning orange and purple. Shadows stretch across the path. ${B} stops walking.` : `You have walked a long way. ${B} sits down in the middle of the path with a bump.`,
+      say(B, dark ? 'It is getting dark. I am scared. I want my mom.' : 'My legs are too tired. I cannot walk any more.'),
+      ...bud('idea') ],
+      choices:[
+        dark && qHas('lantern') && {ico:'🏮', t:'Light your lantern.', go(){ qMood(2); qLog(`Your lantern chased away the dark for ${B}.`);
+          return {actors:qCrew([A(B, 62, 13, 'hop'), A('🏮', 50, 9, 'bob', {y:26})]), lines:[`Click! A warm golden glow pushes the shadows back. ${B} claps its paws. “It looks like a little sun!”`]}; }},
+        qHas('cookie') && {ico:'🍪', t:'Share your cookie.', go(){ qTake('cookie'); qMood(2); qLog(`You shared your cookie with ${B}.`);
+          return {actors:qCrew([A(B, 62, 13, 'hop')]), lines:[`You break the cookie in half. ${B} eats its half, then looks so hopeful that you give it your half too. It jumps up, full of energy.`]}; }},
+        {ico:'🐴', t:'“Climb on my back. I will carry you.”', go(){ qGain('brave'); qMood(1); qLog(`You carried ${B} on your back.`);
+          return {actors:qCrew([A(B, 40, 12, 'bob', {y:36})]), lines:[`${B} climbs up and holds on tight. It is heavier than it looks! But step by step, you carry it onward.`, ...bud('cheer')]}; }},
+        {ico:'🎵', t:`Sit down and sing a song together with ${PN()}.`, tag:'⏳ slow', go(){ qGain('kind'); qMood(2); qSun(); qLog(`You stopped to sing with ${B}.`);
+          return {actors:qCrew([A(B, 62, 13, 'hop'), A('🎵', 44, 8, 'float', {y:44})]), lines:[`You all sit in a circle and sing. By the last verse, ${B} is singing the loudest. It takes time, but now it is smiling.`]}; }},
+        {ico:'⏩', t:'“We have to hurry. Keep walking!”', go(){ qMood(-1); qLog(`You told tired ${B} to hurry up.`);
+          return {lines:[`${B}'s lip wobbles, but it gets up and shuffles along behind you. It does not say a word for a long time.`, say(PN(), 'Maybe we were a little too fast with that…')]}; }},
+        Q.pals.length && {ico:'🤝', t:`Ask ${Q.pals[0]} to cheer it up.`, go(){ qMood(1); qGain('kind'); qLog(`${Q.pals[0]} cheered up ${B}.`);
+          return {actors:qCrew([A(B, 62, 13, 'hop'), A(Q.pals[0], 78, 15, 'hop')]), lines:[say(Q.pals[0], `Hey, ${B}! Want to see my power? This is ${qP(Q.pals[0]).e}!`), `${Q.pals[0]} does a twirl, and tiny sparkles rain down. ${B} giggles and gets back on its feet.`]}; }},
+      ]};
+  },
+  b_door(){
+    const B = Q.target, h = Q.home, told = Q.flags.told || [];
+    const doors = [['🟥','red'],['🟦','blue'],['🟨','yellow'],['🟩','green']], things = [['🌳','tree'],['🌷','flower'],['📮','mailbox']];
+    const art = x=>`🏠${x.door[0]}<br>${'🪟'.repeat(x.win)} ${x.thing[0]}`;
+    const other = (list, cur)=>pick(list.filter(v=>v[1] !== cur[1]));
+    const wrongs = [ {...h, door:other(doors, h.door)}, {...h, win: h.win === 3 ? 2 : h.win + 1}, {...h, thing:other(things, h.thing)} ];
+    const cards = shuffle([h, ...wrongs]), ai = cards.indexOf(h);
+    const know = {door:`a <b>${h.door[1]} door</b>`, win:`<b>${h.win} window${h.win>1?'s':''}</b>`, thing:`a <b>${h.thing[1]}</b> next to it`};
+    const missing = ['door','win','thing'].filter(k=>!told.includes(k));
+    const extra = missing.length && Q.mood >= 2;
+    const all = extra ? ['door','win','thing'] : told;
+    return { bg:'street', actors:qCrew([A(B, 62, 13, Q.mood >= 2 ? 'hop' : 'bob')]), lines:[
+      `At last! ${B}'s village. But all the little houses look almost the same…`,
+      told.length ? `You think back. ${B} told you its home has ${told.map(k=>know[k]).join(', and ')}.` : null,
+      extra ? say(B, `I trust you now, so I can think better. I remember more! My home has ${missing.map(k=>know[k]).join(', and ')}.`) : null,
+      missing.length && !extra ? say(B, 'I am too sleepy and sad to remember any more…') : null,
+      missing.length && !extra ? `You will have to make your best guess.` : null,
+      Q.flags.clue === 'b' && missing.length && !extra ? {note:`Wait — you remember the clue from the rain: the house has ${missing.map(k=>know[k]).join(', and ')}.`} : null ],
+      game:{type:'cards', ask:`Which house has ${ (Q.flags.clue === 'b' ? ['door','win','thing'] : all).map(k=>know[k]).join(', ') || 'the right look'}? Look closely!`, cards:cards.map(art), answer:ai, done(tries){
+        const M = Q.flags.mom;
+        if(tries >= 2){ Q.flags.end = 'mom'; return { actors:qCrew([A(B, 56, 13, 'hop'), A(M, 74, 20, 'hop')]), lines:[`Knock, knock… wrong house. Knock, knock… wrong again. Then a door flies open down the street.`, say(M, `${B}! My little one! I heard your voice!`), `${M} scoops ${B} up in the biggest hug you have ever seen.`], btn:'The end ▸' }; }
+        if(!tries) qGain('clever');
+        Q.flags.end = Q.sun > 0 ? 'homesun' : 'homenight';
+        return { actors:qCrew([A(B, 56, 13, 'hop'), A(M, 74, 20, 'hop')]), lines:[
+          `Knock, knock. The door opens — and there is ${M}, ${B}'s mom!`,
+          say(M, `${B}! Oh, thank you, ${HV('Princess Romi', 'Willow')}! I looked everywhere!`),
+          Q.sun > 0 ? `The sun is still up, so there is time for everyone to play one game of tag before supper.` : (qHas('lantern') ? `It is fully dark now, but your lantern lit the whole way home. Stars twinkle above the little house.` : `It is fully dark now. Fireflies had to show you the last part of the way, blinking like tiny stars.`),
+          ...bud('win', true) ], btn:'The end ▸' }; }} };
+  },
+
+  /* ===== STORY C: the missing Jewel Star ===== */
+  c_open(){
+    const V = Q.villain, b = qBuddy();
+    const start = Q.hero==='romi'
+      ? [`You are <b>Romi</b>, princess of the Emotion Kingdom. Tonight is the Royal Star Party, and you are in charge of everything!`,
+         `You walk into the great hall with ${PN()} to check on the Jewel Star — the glowing star that lights up the whole party.`]
+      : [`You are <b>Willow</b>. Your Catch! Compact glows, and a golden card floats out: “You are invited to the Royal Star Party!” WHOOSH!`,
+         `You land in a grand castle hall. <b>${PN()}</b>, the Teenieping of ${qP(PN()).e}, is waiting to be your partner. Romi rushes over, looking worried.`,
+         say('romi', 'Willow, thank goodness! The Jewel Star lights up the whole party — and look!')];
+    return { bg:'hall', actors:qCrew(Q.hero==='willow' ? [A('romi', 80, 30)] : []), lines:[
+      ...start,
+      `The golden stand is <b>empty</b>. The Jewel Star is gone!`,
+      b ? `${b.intro[Q.hero][0].toUpperCase() + b.intro[Q.hero].slice(1)} gasps from the doorway.` : null, ...bud('join', true),
+      `You look around. There are three clues, but the party starts at sunset. You only have time to study <b>one</b> of them closely.` ],
+      ask:'Which clue will you study?',
+      choices:[
+        {ico:'📝', t:'A folded note stuck to the stand.', go(){ qGain('clever'); Q.flags.vname = true; qLog('You read the note the thief left behind.');
+          return {lines:[`You unfold the note. It says: <b>“No star, no party! Nobody invited ME. — ${V}”</b>`, `So it was ${V}! And it sounds like ${V} is not just being mean. It feels left out.`, {note:`Remember: ${V} took the star because nobody invited it.`}]}; }},
+        {ico:'👣', t:'Small footprints on the shiny floor.', go(){ qGain('clever'); qGive('map'); qLog('You followed the footprints and drew a map.');
+          return {lines:[`The footprints are small and pointy. They go out the door, across the garden, and toward the hills.`, `You draw the trail on a piece of paper. Now you have a map!`, {note:'You got a map 🗺️.'}]}; }},
+        {ico:'✨', t:'A trail of glitter leading out the window.', go(){ qGain('brave'); Q.flags.fast = true; qLog('You jumped out the window after the glitter trail.');
+          return {lines:[`No time to waste! You climb onto the windowsill and jump down into the garden. The glitter trail is still fresh — the thief is not far ahead.`, say(PN(), 'Wheee! Warn me next time!')]}; }},
+      ]};
+  },
+  c_gate(){
+    const V = Q.villain;
+    const stars = 2 + Math.floor(Math.random()*4), moons = 1 + Math.floor(Math.random()*4), clouds = 1 + Math.floor(Math.random()*3);
+    const bits = shuffle([...Array(stars).fill('⭐'), ...Array(moons).fill('🌙'), ...Array(clouds).fill('☁️')]);
+    const decor = [['🚪',50,62,26], ...bits.map((e,i)=>[e, 8 + (i % 6) * 16.5 + (i % 2) * 3, 12 + Math.floor(i / 6) * 17, 7])];
+    return { bg:'hideout', decor, actors:qCrew(), lines:[
+      `The trail ends at a crooked little house in the hills. This must be ${V}'s hideout.`,
+      qHas('map') ? `Your map 🗺️ led you straight here without a single wrong turn.` : (Q.flags.fast ? `You ran so fast that you are right on time.` : null),
+      `The door has a number lock. A sign above it says: <b>“Count my STARS first. Then count my MOONS.”</b>`,
+      say(PN(), 'It must be a two-number code! Look at the wall. But careful — do not count the clouds.') ],
+      choices:[
+        {ico:'🔢', t:'Count carefully and try the lock.', go(){ return { lines:[`You look up at the wall and start to count… <b>Stars first, then moons.</b>`], game:{type:'code', code:`${stars}${moons}`, hint:`${PN()} whispers: “There are ${stars} stars ⭐. Now count the moons 🌙.”`, done(wrong){
+          if(wrong >= 2) qSun(); else qGain('clever'); qLog(wrong ? 'You cracked the lock after a few tries.' : 'You cracked the door code on your first try.');
+          return {lines:[`CLICK! The lock pops open and the door swings wide.`, ...bud('cheer')]}; }}}; }},
+        qHas('rope') ? {ico:'🪢', t:'Skip the lock! Throw your rope up to the window and climb in.', go(){ qGain('brave'); qLog('You climbed into the hideout with your rope.');
+          return {lines:[`You swing the rope, catch the window hook, and climb. In through the window you go!`, say(PN(), 'Who needs doors?')]}; }} : null,
+        {ico:'🚪', t:'Knock politely and call, “Hello? May we come in?”', go(){ qGain('kind'); Q.flags.polite = true; qLog(`You knocked politely on ${V}'s door.`);
+          return {lines:[`Silence. Then a surprised voice from inside: “…Nobody ever knocks. They always just shout.”`, `The lock stays shut, but you hear footsteps coming closer to the door.`],
+            then(){ return SQ_BEATS.c_gate_knock(stars, moons); }}; }},
+      ]};
+  },
+  c_gate_knock(stars, moons){
+    return { lines:[say(Q.villain, `I am not opening it. But… since you asked nicely: the first number is <b>${stars}</b>.`), `Now you only need to count the moons 🌙.`],
+      game:{type:'code', code:`${stars}${moons}`, hint:`${PN()} whispers: “The first number is ${stars}. Count only the moons 🌙 for the second.”`, done(wrong){
+        if(wrong >= 2) qSun(); qLog('Your good manners got you half of the door code.');
+        return {lines:[`CLICK! The door swings open.`]}; }}};
+  },
+  c_face(){
+    const V = Q.villain, trade = ['gem','ribbon','bell','cookie'].find(qHas);
+    const invite = lead=>({ lines:[...lead, say(V, 'You… you want ME to come? To a real party? With cake?'), `${V} looks at the Jewel Star. Then at you. Then it holds the star out with both paws.`, say(V, 'Here. It is too bright for my house anyway. Can I really come?')], then(){ Q.flags.end = 'friends'; } , btn:'To the party! ▸' });
+    const chase = lead=>{
+      const g = qCatchGame(V, true, win=>{
+        Q.flags.end = win ? 'saved' : 'silly';
+        return win ? { actors:qCrew([A(V, 62, 20, 'spin'), A('🌟', 80, 12, 'bob')]), lines:[`“Catch! Teenieping!” Sparkles swirl, and ${V} tumbles head over heels. The Jewel Star rolls gently to your feet.`, ...bud('win', true)], btn:'To the party! ▸' }
+          : { actors:qCrew([A('💨', 78, 14, 'float')]), lines:[`${V} is too slippery! It dives out of the window with the Jewel Star and vanishes into the hills.`, say(PN(), 'Oh no. The party starts soon, and we have no star… We will have to think of something else!')], btn:'To the party… ▸' };
+      });
+      return { actors:qCrew([A(V, 66, 20, 'hop')]), lines:[...lead, ...g.perks], game:g.game };
+    };
+    return { bg:'hideout', decor:[['🕸️',9,14,10],['🪑',86,74,10],['🖼️',22,30,9]], actors:qCrew([A(V, 64, 21, 'bob'), A('🌟', 82, 14, 'spin', {y:30})]), lines:[
+      `Inside, the Jewel Star fills the dusty room with golden light. And sitting next to it, arms crossed, is <b>${V}</b>.`,
+      say(V, HV('Well, well. Princess Romi. Come to take your shiny star back?', 'Who are YOU? Oh — the new catcher. Come to take the shiny star back?')),
+      Q.flags.vname ? {note:`You remember the note: nobody invited ${V} to the party.`} : null,
+      Q.flags.clue === 'c' ? {note:`You remember the clue from the rain: ${V} only wants to be invited to things.`} : null,
+      Q.flags.vfriend ? `You think of ${Q.flags.vfriend} in the forest. Maybe tricksters are just lonely.` : null ],
+      choices:[
+        {ico:'⚡', t:'“Give that back right now!”', go(){ qGain('brave'); qLog(`You ordered ${V} to give the star back.`);
+          if(Q.brave >= 3){ Q.flags.end = 'saved'; return { actors:qCrew([A(V, 64, 21, 'shake'), A('🌟', 46, 14, 'bob')]), lines:[`Your voice rings out like a bell. You have been brave all day, and it shows.`, `${V} jumps so high that it drops the Jewel Star — right into your hands.`, say(V, 'Yikes! Fine, fine! Take it!')], btn:'To the party! ▸' }; }
+          return chase([say(V, 'Ha! Make me!'), `${V} grabs the star and starts to dart around the room.`]); }},
+        {ico:'💖', t:'“Why did you take it?”', go(){ qGain('kind'); qLog(`You asked ${V} why it took the Jewel Star.`);
+          return { actors:qCrew([A(V, 64, 21, 'sad'), A('🌟', 82, 14, 'bob', {y:30})]), lines:[`${V} looks away.`, say(V, 'Every year there is a big party. Every year, everybody gets a golden card. Everybody but me.')], choices:[
+            {ico:'💌', t:'“Then come with us. I am inviting you right now.”', go(){ qGain('kind'); qLog(`You invited ${V} to the party.`); return invite([]); }},
+            {ico:'☝️', t:'“That is sad. But stealing is still wrong.”', go(){ qLog(`You told ${V} that stealing is wrong.`); return chase([say(V, 'I KNOW it is wrong! Hmph! You are just like the rest!'), `${V} snatches up the star.`]); }},
+          ]}; }},
+        trade ? {ico:SQ_ITEMS[trade].e, t:`Offer to trade your ${SQ_ITEMS[trade].n} for the star.`, go(){ qTake(trade); Q.flags.end = 'saved'; qLog(`You traded your ${SQ_ITEMS[trade].n} for the Jewel Star.`);
+          return { actors:qCrew([A(V, 64, 21, 'hop'), A('🌟', 46, 14, 'bob')]), lines:[`${V} stares at the ${SQ_ITEMS[trade].n} ${SQ_ITEMS[trade].e}. Nobody has ever offered it a present before.`, say(V, 'For me? …Deal. The star was hurting my eyes anyway.'), `Good thing you had that ${SQ_ITEMS[trade].n} with you!`], btn:'To the party! ▸' }; }} : {ico:'🎁', t:'Offer to trade something for the star.', lock:'needs an item', go(){}},
+        {ico:'💡', t:'Trick the trickster: “Oh, THAT old star? The real one is still at the castle.”', lock: Q.clever >= 2 ? null : 'needs 💡 2', go(){ qGain('clever'); Q.flags.end = 'saved'; qLog(`You out-tricked ${V}.`);
+          return { actors:qCrew([A('🌟', 60, 14, 'bob')]), lines:[say(V, 'WHAT? I took the wrong one?!'), `${V} drops the star and dashes out the door to find the “real” one. You pick up the Jewel Star and try very hard not to giggle.`, ...bud('joke', true)], btn:'To the party! ▸' }; }},
+        Q.flags.polite || Q.flags.vname || Q.flags.clue === 'c' ? {ico:'💌', t:`“${V}, would you like to come to the party?”`, go(){ qGain('kind'); qLog(`You invited ${V} to the party.`); return invite([`You do not ask for the star at all. You just ask the one question nobody has ever asked.`]); }} : null,
+      ]};
+  },
+
+  /* ===== the ending (reads everything that happened) ===== */
+  end(){
+    const plot = SQ_PLOTS[Q.plot], id = Q.flags.end || plot.fallbackEnd, E = SQ_ENDS[id];
+    const top = ['kind','brave','clever'].sort((a,b)=>Q[b]-Q[a])[0], crown = Q[top] > 0 ? top : null;
+    if(!Q.flags.counted){
+      Q.flags.counted = true;
+      const s = sqStats(); s.played++; s.ends[id] = (s.ends[id]||0) + 1; if(crown) s.crowns[crown] = (s.crowns[crown]||0) + 1; sqSaveStats(s);
+      sqClearSave();
+      plot.reward(id);
+      updateQuestTile();
+    }
+    const fin = plot.finale(id);
+    burstHearts(); burstHearts();
+    sqScene = null;
+    const sc = { bg:fin.bg, actors:fin.actors, decor:fin.decor, lines:[] };
+    $('sqBody').innerHTML = sqHudHTML() + sqStageHTML(sc) + `<div class="sq-book sq-end">
+      ${fin.lines.flat().filter(Boolean).map(sqLineHTML).join('')}
+      <div class="sq-endcard"><div class="ico">${E.ico}</div><div class="t">${E.t}</div><div class="s">${E.s}</div></div>
+      ${crown ? `<div class="sq-line">Today you were mostly <b>${SQ_CROWNS[crown].ico} ${SQ_CROWNS[crown].t}</b> (💖 ${Q.kind} · ⚡ ${Q.brave} · 💡 ${Q.clever})</div>` : ''}
+      ${Q.flags.left ? `<p class="sq-line note">You never did find out what happened to ${Q.flags.left}, up in that tree…</p>` : ''}
+      <div class="sq-ask" style="text-align:left">Your story:</div>
+      <ol class="sq-recap">${Q.log.map(l=>`<li>${l}</li>`).join('')}</ol>
+      <p class="sq-line note">What would happen if you chose differently? There are ${Object.keys(SQ_ENDS).length} endings to find!</p>
+      <div class="paint-btnrow"><button class="bigbtn ghost" onclick="sqCover()">📖 Story shelf</button><button class="bigbtn" onclick="sqSetupScreen()">New story ▸</button></div>
+    </div>`;
+    $('quest').scrollIntoView({block:'start'});
+    return null;
+  },
+};
+
+/* ---------- the stories ---------- */
+const SQ_PLOTS = {
+  wild:{ ico:'💫', t:'The Wild Teenieping', d:'A wild Teenieping is causing trouble in town. Find it, work out what it needs, and catch it!',
+    setup(){
+      const fresh = PINGS.filter(p=>!album[p.n] && p.g!=='villain' && p.n!==Q.partner && IMAGE_MANIFEST[p.n]);
+      const pool = fresh.length ? fresh : PINGS.filter(p=>p.g!=='villain' && p.n!==Q.partner);
+      Q.target = pick(pool).n; Q.cat = sqCat(qP(Q.target)); Q.place = pick(SQ_PLACES).id;
+      Q.flags.messenger = qNpc();
+      Q.queue = ['a_open', ...shuffle(SQ_JOURNEYS).slice(0,2), 'a_track', 'end'];
+    },
+    clue(){ return {know:'a', text:`I saw a wild Teenieping run by. ${SQ_CATS[Q.cat].hint}`}; },
+    fallbackEnd:'gotaway',
+    reward(id){ if(id !== 'gotaway') albumCatch(Q.target, 'quest'); },
+    finale(id){
+      const T = Q.target, pl = SQ_PLACES.find(p=>p.id===Q.place);
+      if(id === 'gotaway') return { bg:'town', actors:qCrew(Q.pals.map((n,i)=>A(n, 56 + i*14, 15, 'bob'))), lines:[
+        `You walk back as the ${Q.sun ? 'sun dips low' : 'stars come out'}. No catch today. But ${pl.name} is safe again, and you learned a lot about ${T}.`,
+        say(PN(), 'Every great catcher misses sometimes. Tomorrow is a new day!') ]};
+      return { bg:'town', actors:qCrew([A(T, 58, 20, 'hop'), ...Q.pals.map((n,i)=>A(n, 74 + i*12, 14, 'bob'))].concat(Q.hero==='willow' ? [A('romi', 90, 30)] : [])), lines:[
+        id === 'bestfriend' ? `${T} did not need to be caught at all. It just needed a friend who understood it.` : `What a chase! ${T} peeks out of your Compact and gives you a sleepy wave.`,
+        Q.flags.cleaned ? `And because you cleaned up together, ${pl.name} looks better than ever.` : `Everyone at ${pl.name} cheers as things go back to normal.`,
+        Q.hero==='willow' ? say('romi', `Willow, that was wonderful! I knew you could do it. Come back any time — the Teenieping world needs you.`) : say(PN(), `Another Teenieping safe and sound. Well done, Princess!`) ]};
+    }},
+  lost:{ ico:'🏡', t:'The Lost Little One', d:'A baby Teenieping is far from home. Choose your path and get it back before dark!',
+    setup(){
+      Q.target = qNpc(p=>p.g==='regular'); Q.flags.mom = qNpc();
+      Q.home = { door:pick([['🟥','red'],['🟦','blue'],['🟨','yellow'],['🟩','green']]), win:1 + Math.floor(Math.random()*3), thing:pick([['🌳','tree'],['🌷','flower'],['📮','mailbox']]) };
+      Q.queue = ['b_open', 'b_map', 'b_tired', 'b_door', 'end'];
+      Q.sun = 3;     // this story starts after lunch, so daylight is short
+    },
+    clue(){ const told = Q.flags.told || [];
+      return {know:'b', text:`If you are taking that little one home — I know its house! It has a ${Q.home.door[1]} door, ${Q.home.win} window${Q.home.win>1?'s':''}, and a ${Q.home.thing[1]} next to it.`}; },
+    fallbackEnd:'mom',
+    reward(){ albumCatch(Q.target, 'quest'); },
+    finale(id){
+      const B = Q.target, M = Q.flags.mom;
+      return { bg: id==='homenight' ? 'street' : 'street', actors:qCrew([A(B, 54, 13, 'hop'), A(M, 68, 19), ...Q.pals.map((n,i)=>A(n, 82 + i*10, 13, 'bob'))]), lines:[
+        id === 'mom' ? `You did not find the right door, but your knocking brought ${M} running. Sometimes making a little noise is exactly the right thing.` : `${B} is home, safe and sound.`,
+        say(B, Q.mood >= 2 ? `${HN()} is my best friend now. Can she come and play again?` : `Thank you for bringing me home. I was scared… but I made it.`),
+        say(M, `You will always be welcome in our village. Here — ${B} wants you to have its picture for your album.`) ]};
+    }},
+  star:{ ico:'🌟', t:'The Missing Jewel Star', d:'The Jewel Star has vanished just before the royal party! Follow the clues and face the trickster.',
+    setup(){
+      const vs = PINGS.filter(p=>p.g==='villain' && IMAGE_MANIFEST[p.n]);
+      Q.villain = pick(vs).n; Q.target = Q.villain;
+      Q.queue = ['c_open', ...shuffle(SQ_JOURNEYS.filter(j=>j!=='prank')).slice(0,2), 'c_gate', 'c_face', 'end'];
+    },
+    clue(){ return {know:'c', text:`I saw ${Q.villain} carrying something shiny. You know, ${Q.villain} only wants to be invited to things. Nobody ever asks.`}; },
+    fallbackEnd:'silly',
+    reward(id){ if(id !== 'silly') albumCatch(Q.villain, 'quest'); },
+    finale(id){
+      const V = Q.villain;
+      const guests = Q.pals.map((n,i)=>A(n, 60 + i*13, 14, 'hop'));
+      if(id === 'silly') return { bg:'party', actors:qCrew(guests), lines:[
+        `The party has no Jewel Star. For one moment, the great hall is dark and quiet.`,
+        qHas('lantern') ? `Then you hold up your little lantern 🏮. Everyone gasps, then cheers, and dances around it in a circle.` : Q.pals.length ? `Then ${Q.pals[0]} begins to glow with the power of ${qP(Q.pals[0]).e}. One by one, every Teenieping joins in, until the hall twinkles like the night sky.` : `Then ${PN()} starts to hum. Somebody claps along. Soon the whole hall is singing in the dark, and nobody misses the star at all.`,
+        `It is the silliest, coziest party the castle has ever had.` ]};
+      return { bg:'party', decor:[...SQ_BG.party.decor, ['🌟',50,22,16]], actors:qCrew([...(id==='friends' ? [A(V, 46, 19, 'hop')] : []), ...guests].concat(Q.hero==='willow' ? [A('romi', 90, 30)] : [])), lines:[
+        `The Jewel Star goes back on its golden stand — and the whole hall fills with dancing light, just as the sun goes down.`,
+        id === 'friends' ? say(V, 'This is my first party. Is it okay if I have… three pieces of cake?') : `The music starts and everybody cheers for the hero who saved the party: you!`,
+        id === 'friends' ? `${V} dances all night long, and does not play a single trick. (Well… maybe one small one.)` : null,
+        Q.hero==='willow' ? say('romi', 'Willow, you saved my party! You are a true Teenieping catcher.') : say(PN(), 'Best party ever, Princess!') ]};
+    }},
+};
+
+/* ---------- cover, setup, start ---------- */
+function updateQuestTile(){
+  const el = $('questTileSub'); if(!el) return;
+  const n = Object.keys(sqStats().ends).length;
+  el.textContent = n ? `${n}/${Object.keys(SQ_ENDS).length} endings found` : 'You choose the story!';
+}
+function questEnterMode(){ sqClearTimers(); sqCover(); }
+function sqCover(){
+  sqClearTimers();
+  const s = sqStats(), save = sqLoadSave();
+  $('sqBody').innerHTML = `
+    <div class="sq-cover">
+      <svg class="sq-cover-star" viewBox="0 0 100 100"><use href="#jewelStar"/></svg>
+      <h2>Story Quest</h2>
+      <p>You are the hero. Read carefully, think it over, and choose — every choice changes the story!</p>
+      <div class="sq-cover-btns">
+        ${save ? `<button class="bigbtn" onclick="sqResume()">Keep reading my story ▸</button><button class="bigbtn ghost" onclick="sqSetupScreen()">Start a new one</button>`
+               : `<button class="bigbtn" onclick="sqSetupScreen()">Start a story ▸</button>`}
+      </div>
+    </div>
+    <div class="sq-h">🏅 Endings you have found (${Object.keys(s.ends).length} of ${Object.keys(SQ_ENDS).length})</div>
+    <div class="sq-shelf">${Object.keys(SQ_ENDS).map(k=>s.ends[k]
+      ? `<div><span class="ico">${SQ_ENDS[k].ico}</span>${SQ_ENDS[k].t}${s.ends[k] > 1 ? ` ×${s.ends[k]}` : ''}</div>`
+      : `<div class="un"><span class="ico">❔</span>???</div>`).join('')}</div>
+    <div class="sq-h">👑 Hero crowns</div>
+    <div class="sq-shelf">${Object.keys(SQ_CROWNS).map(k=>`<div class="${s.crowns[k] ? '' : 'un'}"><span class="ico">${SQ_CROWNS[k].ico}</span>${SQ_CROWNS[k].t}${s.crowns[k] ? ` ×${s.crowns[k]}` : ''}</div>`).join('')}</div>`;
+}
+function sqLoadSetup(){
+  try{ const o = JSON.parse(localStorage.getItem('wct-quest-setup')); if(o && SQ_HEROES[o.hero]) sqSetup = {hero:o.hero, partner:qP(o.partner) ? o.partner : 'Heartsping', cast:(o.cast||[]).filter(c=>SQ_CAST[c])}; }catch(e){}
+}
+function sqPartnerChoices(){
+  const favL = [...favs].filter(n=>qP(n) && qP(n).g!=='villain').slice(0,3);
+  const rest = shuffle(PINGS.filter(p=>p.g!=='villain' && IMAGE_MANIFEST[p.n] && !favL.includes(p.n) && p.n!=='Heartsping')).slice(0, 5 - favL.length).map(p=>p.n);
+  return [...new Set(['Heartsping', ...favL, ...rest])];
+}
+let sqPartnerList = null;
+function sqSetupScreen(){
+  sqClearTimers();
+  if(!sqPartnerList){ sqLoadSetup(); sqPartnerList = sqPartnerChoices(); if(!sqPartnerList.includes(sqSetup.partner)) sqPartnerList[sqPartnerList.length-1] = sqSetup.partner; }
+  const hero = sqSetup.hero;
+  $('sqBody').innerHTML = `
+    <div class="sq-h">Who will you be in this story?</div>
+    <div class="sq-heroes">${Object.values(SQ_HEROES).map(h=>`
+      <button class="sq-herocard${hero===h.id?' on':''}" style="--c1:${h.c1}; --c2:${h.c2}" onclick="sqPickHero('${h.id}')">
+        <div class="sq-heroart">${h.art}</div><div class="sq-heroname">${h.name}</div><div class="sq-herodesc">${h.desc}</div>
+      </button>`).join('')}</div>
+    ${hero==='willow' ? `<div class="sq-h">Pick your Teenieping partner</div>
+      <div class="sq-picks">${sqPartnerList.map(n=>`<button class="sq-pick${sqSetup.partner===n?' on':''}" onclick="sqPickPartner(${sqPartnerList.indexOf(n)})">${badgeHTML(qP(n))}<div class="nm">${esc(n)}</div><div class="em">${esc(qP(n).e)}</div></button>`).join('')}</div>` : ''}
+    <div class="sq-h">Who else is coming along?</div>
+    <div class="sq-sub">Tap a friend to bring them into the story.</div>
+    <div class="sq-picks">${Object.values(SQ_CAST).map(c=>`<button class="sq-pick${sqSetup.cast.includes(c.id)?' on':''}" onclick="sqToggleCast('${c.id}')"><div class="face">${c.face}</div><div class="nm">${esc(c.name)}</div><div class="em">${sqSetup.cast.includes(c.id) ? 'Coming!' : 'Tap to invite'}</div></button>`).join('')}</div>
+    <div class="sq-h">Choose your story</div>
+    <div class="sq-plots">${Object.keys(SQ_PLOTS).map(k=>`<button class="sq-plot" onclick="sqStart('${k}')"><span class="sq-plot-ico">${SQ_PLOTS[k].ico}</span><span><div class="sq-plot-t">${SQ_PLOTS[k].t}</div><div class="sq-plot-d">${SQ_PLOTS[k].d}</div></span></button>`).join('')}
+      <button class="sq-plot" onclick="sqStart(pick(Object.keys(SQ_PLOTS)))"><span class="sq-plot-ico">🎲</span><span><div class="sq-plot-t">Surprise me!</div><div class="sq-plot-d">Let the Compact choose.</div></span></button></div>`;
+}
+function sqSaveSetup(){ try{ localStorage.setItem('wct-quest-setup', JSON.stringify(sqSetup)); }catch(e){} }
+function sqPickHero(h){ sqSetup.hero = h; sqSaveSetup(); sqSetupScreen(); }
+function sqPickPartner(i){ sqSetup.partner = sqPartnerList[i]; sqSaveSetup(); sqSetupScreen(); }
+function sqToggleCast(c){ sqSetup.cast = sqSetup.cast.includes(c) ? sqSetup.cast.filter(x=>x!==c) : sqSetup.cast.concat(c); sqSaveSetup(); sqSetupScreen(); }
+function sqStart(plot){
+  Q = { v:1, plot, hero:sqSetup.hero, partner: sqSetup.hero==='romi' ? 'Heartsping' : sqSetup.partner,
+        buddy: sqSetup.cast.length ? pick(sqSetup.cast) : null,
+        kind:0, brave:0, clever:0, sun:4, mood:0, items:[], pals:[], used:[], flags:{}, log:[], queue:[], cur:null, target:null, villain:null };
+  SQ_PLOTS[plot].setup();
+  sqPartnerList = null;
+  sqScene = null;
+  sqAdvance();
+}
+function sqResume(){
+  const q = sqLoadSave(); if(!q) return sqSetupScreen();
+  Q = q; sqScene = null;
+  const sc = SQ_BEATS[Q.cur](); if(sc) sqShow(sc);
+}
+
 applyTheme(); buildThemeGems(); initSplash(); initSky();
 loadAlbum(); updateAlbumTile(); loadMystery();
 buildChips(); renderGrid(); buildSeasonPick(); nextQ(); newWordRound(); newShadowRound();
@@ -6144,6 +7330,7 @@ initPaint();
 initDetective();
 initTeaParty();
 updateBondsTile();
+updateQuestTile();
 initRummy();
 initArcade();
 stInitStage();
