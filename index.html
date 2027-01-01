@@ -1553,6 +1553,104 @@ footer{background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--sky
 .sq-shelf div.un{opacity:.45; filter:grayscale(1);}
 @media(max-width:420px){ .sq-line{font-size:17px;} .sq-bubble{font-size:16px;} .sq-choice{font-size:16px; padding:11px 12px;} .sq-heroart{height:120px; font-size:74px;} .sq-cover h2{font-size:28px;} }
 @media (prefers-reduced-motion:reduce){ .sq-actor,.sq-actor > *,.sq-rain{animation:none !important;} }
+
+/* ---------- Beat Party (drum practice) ---------- */
+.dr-stage{
+  border-radius:28px; padding:16px 14px 20px; color:#fff; border:3px solid #fff;
+  background:radial-gradient(circle at 50% 0,#8D3FC4 0,#4B2387 46%,#2C1459 100%);
+  box-shadow:0 10px 0 rgba(44,20,89,.18);
+}
+.dr-host{display:flex; gap:12px; align-items:center; margin-bottom:14px;}
+.dr-host .badge{width:60px; height:60px; flex-basis:60px; font-size:28px;}
+.dr-say{background:#fff; color:var(--ink); border-radius:16px 16px 16px 4px; padding:10px 14px; font:700 16px 'Nunito'; line-height:1.4;}
+.dr-say b{font-family:'Fredoka'; color:#7B2FA8;}
+.dr-tile{
+  display:flex; align-items:center; gap:13px; width:100%; text-align:left; border:0; cursor:pointer; color:#fff;
+  background:rgba(255,255,255,.13); border-radius:20px; padding:13px 14px; margin-bottom:10px;
+}
+.dr-tile:active{transform:scale(.98);}
+.dr-tile .ic{font-size:30px; width:44px; text-align:center; flex:none;}
+.dr-tile .nm{display:block; font:800 18px 'Fredoka';}
+.dr-tile .ds{display:block; font:700 13.5px 'Nunito'; color:#EBDDFF;}
+.dr-tile .st{margin-left:auto; font-size:14px; white-space:nowrap;}
+.dr-top{display:flex; align-items:center; gap:10px; margin-bottom:12px;}
+.dr-top h2{margin:0; font:800 20px 'Fredoka';}
+.dr-back{border:0; border-radius:14px; padding:9px 14px; font:800 15px 'Fredoka'; cursor:pointer; color:#fff; background:rgba(255,255,255,.18); white-space:nowrap;}
+.dr-btn{border:0; border-radius:18px; padding:14px 22px; font:800 18px 'Fredoka'; cursor:pointer; background:#FFD86B; color:#472A44; box-shadow:0 4px 0 rgba(0,0,0,.28);}
+.dr-btn:active{transform:translateY(2px);}
+.dr-btn.ghost{background:rgba(255,255,255,.16); color:#fff; box-shadow:inset 0 0 0 2px rgba(255,255,255,.4);}
+.dr-row{display:flex; flex-wrap:wrap; justify-content:center; gap:10px; margin-top:14px;}
+.dr-lbl{font:800 15px 'Fredoka'; color:#FFE9A8; margin:14px 0 8px;}
+.dr-picks{display:grid; grid-template-columns:repeat(auto-fit,minmax(74px,1fr)); gap:8px;}
+.dr-picks.two{grid-template-columns:1fr 1fr;}
+.dr-pick{border:0; border-radius:16px; padding:11px 6px; cursor:pointer; color:#fff; background:rgba(255,255,255,.13); font:800 14.5px 'Fredoka'; line-height:1.25;}
+.dr-pick small{display:block; font:700 12px 'Nunito'; color:#EBDDFF;}
+.dr-pick .e{display:block; font-size:23px;}
+.dr-pick.on{background:#fff; color:#4B2387;}
+.dr-pick.on small{color:#6B5480;}
+.dr-pads{display:grid; gap:10px; margin-top:12px; user-select:none; -webkit-user-select:none; -webkit-touch-callout:none;}
+.dr-pads.n2{grid-template-columns:repeat(2,1fr);} .dr-pads.n4{grid-template-columns:repeat(4,1fr);}
+.dr-pads.jam{grid-template-columns:1fr 1fr;}
+.dr-pad{
+  border:13px solid var(--pc); border-radius:30px; height:104px; cursor:pointer; color:#fff; touch-action:none; padding:0;
+  background:#24133F; box-shadow:0 6px 0 rgba(0,0,0,.3); font:800 15px 'Fredoka'; line-height:1.1;
+  display:flex; align-items:center; justify-content:center; text-align:center;
+}
+.dr-pad b{pointer-events:none; font:inherit;}
+.dr-pads.n4 .dr-pad{border-radius:50%; height:auto; aspect-ratio:1; max-height:140px; justify-self:center; width:100%; max-width:140px;}
+.dr-pads.n1 .dr-pad{font-size:22px;} .dr-pads.n2 .dr-pad{font-size:19px;}
+.dr-pads.jam{justify-items:center;} .dr-pads.jam .dr-pad{width:150px; max-width:none; max-height:none; border-width:20px; font-size:18px;}
+.dr-pad.hit{transform:translateY(4px) scale(.97); background:var(--pc); box-shadow:0 2px 0 rgba(0,0,0,.3), 0 0 26px var(--pc);}
+.dr-map{display:block; width:100%; max-width:400px; margin:12px auto;}
+.dr-map g{transform-box:fill-box; transform-origin:center;}
+.dr-map .hot{animation:drHot .5s ease-in-out infinite alternate;} .dr-map .hot circle{fill:rgba(255,255,255,.85);}
+@keyframes drHot{to{transform:scale(1.07);}}
+.dr-dots{display:flex; justify-content:center; gap:10px;} .dr-dots i{width:26px; height:26px; border-radius:50%; background:rgba(255,255,255,.18);}
+.dr-canvas{display:block; width:100%; height:min(44vh,340px); border-radius:20px; background:#1D0C40;}
+.dr-fb{height:32px; margin-top:8px; text-align:center; font:800 20px 'Fredoka'; color:#FFE9A8;}
+.dr-hud{display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; font:800 20px 'Fredoka'; font-variant-numeric:tabular-nums;}
+.dr-hud .x{border-radius:12px; padding:3px 13px; background:rgba(255,255,255,.16);}
+.dr-hud .x2{background:#2FAE90;} .dr-hud .x3{background:#E08A00;} .dr-hud .x4{background:#E8457F;}
+.dr-new{color:#FFD86B; font:800 17px 'Fredoka';}
+.dr-beat{display:flex; flex-direction:column; align-items:center; gap:16px; padding:12px 0 4px;}
+.dr-bounce{height:160px; display:flex; align-items:flex-end;}
+.dr-bounce .badge{width:118px; height:118px; flex-basis:118px; font-size:56px; will-change:transform;}
+.dr-bounce.hide .badge{opacity:.08;}
+.dr-counts{display:flex; gap:10px;}
+.dr-count{width:58px; height:58px; border-radius:50%; display:flex; align-items:center; justify-content:center; font:800 22px 'Fredoka'; background:rgba(255,255,255,.14); color:#EBDDFF;}
+.dr-count.ko{font-size:17px;}
+.dr-count.on{background:#FFD86B; color:#472A44; transform:scale(1.12);}
+.dr-turn{text-align:center; font:800 24px 'Fredoka'; min-height:34px;}
+.dr-cards{display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin:10px 0;}
+.dr-card{border-radius:16px; padding:10px 2px; text-align:center; background:#FFFDF6; color:#472A44; font:800 16px 'Fredoka'; border:4px solid transparent;}
+.dr-card .g{display:flex; justify-content:center; align-items:center; gap:4px; height:40px;}
+.dr-card .g i{width:22px; height:22px; border-radius:50%; background:var(--nc);} .dr-card .g i.big{width:32px; height:32px;}
+.dr-card.on{border-color:#FFD86B; transform:translateY(-4px);}
+.dr-card.rest{background:rgba(255,255,255,.3); color:#fff;}
+.dr-stars{text-align:center; font-size:44px; letter-spacing:4px; margin:6px 0;}
+.dr-stars .dim{opacity:.25; filter:grayscale(1);}
+.dr-res{text-align:center; font:700 17px 'Nunito'; line-height:1.45;}
+.dr-res b{font:800 24px 'Fredoka'; display:block; margin-bottom:2px;}
+.dr-strip{position:relative; height:46px; margin:16px 0 4px; border-radius:16px; background:linear-gradient(90deg,rgba(255,255,255,.1) 0 29%,rgba(127,240,190,.45) 29% 71%,rgba(255,255,255,.1) 71%);}
+.dr-strip i{position:absolute; top:50%; width:13px; height:13px; margin:-6px 0 0 -6px; border-radius:50%; background:#FFD86B; opacity:.85;}
+.dr-strip-l{display:flex; justify-content:space-between; font:700 13px 'Nunito'; color:#EBDDFF;}
+.dr-panel{background:#FFFDF6; color:var(--ink); border-radius:18px; padding:14px; margin-bottom:10px; font:700 15px 'Nunito'; line-height:1.45;}
+.dr-panel h3{margin:0 0 4px; font:800 17px 'Fredoka';}
+.dr-panel p{margin:0 0 10px;}
+.dr-panel .dr-btn{font-size:16px; padding:11px 18px;}
+.dr-panel .dr-btn.ghost{background:#EFE4FB; color:#5B2A94; box-shadow:none;}
+.dr-check{display:flex; align-items:center; gap:10px; padding:8px 0; cursor:pointer;}
+.dr-check input{width:24px; height:24px; flex:none; accent-color:#8B3FD0;}
+.dr-status{font:800 14.5px 'Nunito'; color:#1B7A5C; margin-top:8px;} .dr-status.bad{color:#B3304A;}
+.dr-lamp{display:inline-block; width:22px; height:22px; border-radius:50%; background:#D9CBE8; vertical-align:middle;}
+.dr-lamp.on{background:#FFB800; box-shadow:0 0 14px #FFB800;}
+.dr-bpm{text-align:center; font:800 64px 'Fredoka'; line-height:1;} .dr-bpm small{display:block; font:700 16px 'Nunito'; color:#EBDDFF; margin-top:4px;}
+.dr-meter{height:22px; border-radius:12px; background:rgba(255,255,255,.16); overflow:hidden; margin:14px 0 6px;}
+.dr-meter i{display:block; height:100%; width:0; border-radius:12px; background:linear-gradient(90deg,#FF8FBE,#FFD86B,#6FE8B4); transition:width .25s;}
+@media (max-width:420px){
+  .dr-stage{padding:14px 10px 16px; border-radius:24px;}
+  .dr-pads{gap:7px;} .dr-pads.n4 .dr-pad{border-width:10px; font-size:13px;} .dr-pads.jam .dr-pad{border-width:18px; font-size:17px; width:136px;}
+}
 </style>
 </head>
 <body>
@@ -1641,7 +1739,8 @@ footer{background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--sky
     </div>
 
     <h2 class="shelf-h"><svg viewBox="0 0 100 100"><use href="#jewelStar"/></svg>Make, learn &amp; read</h2>
-    <div class="appgrid g5 cut-shield">
+    <div class="appgrid cut-shield">
+        <button class="appicon" style="--c1:#C79BFF;--c2:#7A34C9" onclick="showMode('drums')"><span class="ai-emoji">🥁</span><span class="ai-label">Beat Party</span><span class="ai-sub" id="drumTileSub">Play the drums!</span></button>
         <button class="appicon" style="--c1:#FFB0E0;--c2:#D666C9" onclick="showMode('paint')"><span class="ai-emoji">🎨</span><span class="ai-label">Paint Studio</span><span class="ai-sub">Make your own!</span></button>
         <button class="appicon" style="--c1:#C6E86B;--c2:#79AA24" onclick="showMode('stickers')"><span class="ai-emoji">🖼️</span><span class="ai-label">Sticker Scenes</span><span class="ai-sub">Make a picture!</span></button>
         <button class="appicon" style="--c1:#7FD3F0;--c2:#2E8FB8" onclick="showMode('bonds')"><span class="ai-emoji">🔢</span><span class="ai-label">Math Club</span><span class="ai-sub" id="bondsTileSub">Test practice!</span></button>
@@ -2070,6 +2169,11 @@ footer{background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--sky
     </div>
   </section>
 
+  <!-- ============ BEAT PARTY (drum practice) ============ -->
+  <section id="drums" class="hidden">
+    <div class="dr-stage" id="drBody"></div>
+  </section>
+
   <!-- ============ HANDBOOK ============ -->
   <section id="book" class="hidden">
     <div class="searchrow">
@@ -2493,6 +2597,7 @@ function showMode(m){
   $('stickers').classList.toggle('hidden', m!=='stickers');
   $('magic').classList.toggle('hidden', m!=='magic');
   $('quest').classList.toggle('hidden', m!=='quest');
+  $('drums').classList.toggle('hidden', m!=='drums');
   $('homeBtn').classList.toggle('hidden', m==='home');
   if(m==='home') renderHome();
   if(m==='today') renderTodayDate();
@@ -2508,6 +2613,8 @@ function showMode(m){
   if(m==='arcade') arEnterMode();
   if(m==='stickers') stEnterMode();
   if(m==='magic') mgEnterMode();
+  if(m!=='drums') drLeave();
+  if(m==='drums') drEnterMode();
   window.scrollTo(0,0);
 }
 
@@ -7321,6 +7428,674 @@ function sqResume(){
   const sc = SQ_BEATS[Q.cur](); if(sc) sqShow(sc);
 }
 
+/* ================= BEAT PARTY (drum practice) =================
+   Willow's drum is a 9-pad roll-up kit with its own speaker. Every way of hitting
+   ends up in drInput(lane, source, age):
+     touch / key  – on-screen pads, or keys F J D K (space = first pad)
+     mic          – we listen for the thump, then compare its sound with the ones
+                    we were taught ("Teach me your colors") to work out which pad it was.
+   Timing uses the audio clock. lag{} holds a timing fix per source.
+   The tunes are traditional / public-domain melodies. */
+// Her nine pads. x, y, r = where they sit on the mat (left to right, back to front).
+const DR_COLORS = {
+  orange:{n:'Orange',     c:'#F0692B', x:202,  y:792, r:165},
+  sky:   {n:'Light blue', c:'#55C8FF', x:578,  y:725, r:152},
+  blue:  {n:'Dark blue',  c:'#2563DB', x:942,  y:725, r:152},
+  purple:{n:'Purple',     c:'#9A7DF5', x:1314, y:792, r:162},
+  yellow:{n:'Yellow',     c:'#FFD500', x:376,  y:465, r:138},
+  lime:  {n:'Lime',       c:'#A6E01C', x:759,  y:380, r:165},
+  green: {n:'Green',      c:'#2FAE62', x:1140, y:465, r:140},
+  red:   {n:'Red',        c:'#E0364A', x:283,  y:172, r:137},
+  pink:  {n:'Pink',       c:'#E57CC0', x:1235, y:172, r:137},
+};
+const DR_FRONT = ['orange','sky','blue','purple'];
+function drSet(n){ return n===1 ? ['lime'] : n===2 ? drCfg.pair : drCfg.set; }   // which pads a game with n colors uses, left to right
+function drPad(l, n){ return DR_COLORS[drSet(n)[l]]; }
+const DR_KEYS = {KeyF:0, Space:0, KeyJ:1, KeyD:2, KeyK:3, Digit1:0, Digit2:1, Digit3:2, Digit4:3};
+const DR_KITS = {drum:'🥁 Drums', candy:'🍬 Candy', robot:'🤖 Robot'};
+const DR_SPEEDS = [{id:'slow',e:'🐢',n:'Slow',bpm:66},{id:'walk',e:'🚶',n:'Walking',bpm:84},{id:'quick',e:'🐇',n:'Quick',bpm:104},{id:'fast',e:'🚀',n:'Fast',bpm:126}];
+const DR_LEVELS = [
+  {id:1, e:'💗', n:'Steady beat',    d:'Any pad, every beat',   lanes:1},
+  {id:2, e:'✌️', n:'Two colors',     d:'Take turns',  lanes:2},
+  {id:3, e:'🌈', n:'Four colors',    d:'Rock star!',      lanes:4},
+  {id:4, e:'🎵', n:'Drum the tune',  d:'Hit every note',        lanes:1},
+];
+const DR_SONGS = [
+  {id:'buns', e:'🥐', n:'Hot Cross Buns', bpm:92, m:4, t:'E4 D4 C4:2 E4 D4 C4:2 C4:.5 C4:.5 C4:.5 C4:.5 D4:.5 D4:.5 D4:.5 D4:.5 E4 D4 C4:2', x:2},
+  {id:'mary', e:'🐑', n:'Mary Had a Little Lamb', bpm:100, m:4, t:'E4 D4 C4 D4 E4 E4 E4:2 D4 D4 D4:2 E4 G4 G4:2 E4 D4 C4 D4 E4 E4 E4 E4 D4 D4 E4 D4 C4:4'},
+  {id:'twinkle', e:'🌟', n:'Twinkle Twinkle', bpm:92, m:4, t:'C4 C4 G4 G4 A4 A4 G4:2 F4 F4 E4 E4 D4 D4 C4:2 G4 G4 F4 F4 E4 E4 D4:2 G4 G4 F4 F4 E4 E4 D4:2 C4 C4 G4 G4 A4 A4 G4:2 F4 F4 E4 E4 D4 D4 C4:2'},
+  {id:'bridge', e:'🌉', n:'London Bridge', bpm:104, m:4, t:'G4:1.5 A4:.5 G4 F4 E4 F4 G4:2 D4 E4 F4:2 E4 F4 G4:2 G4:1.5 A4:.5 G4 F4 E4 F4 G4:2 D4:2 G4:2 E4 C4:3'},
+  {id:'jacques', e:'🛎️', n:'Are You Sleeping?', bpm:100, m:4, t:'C4 D4 E4 C4 C4 D4 E4 C4 E4 F4 G4:2 E4 F4 G4:2 G4:.5 A4:.5 G4:.5 F4:.5 E4 C4 G4:.5 A4:.5 G4:.5 F4:.5 E4 C4 C4 G3 C4:2 C4 G3 C4:2'},
+  {id:'mac', e:'🐮', n:'Old MacDonald', bpm:108, m:4, t:'G4 G4 G4 D4 E4 E4 D4:2 B4 B4 A4 A4 G4:3 D4 G4 G4 G4 D4 E4 E4 D4:2 B4 B4 A4 A4 G4:3 D4:.5 D4:.5 G4 G4 G4 D4:.5 D4:.5 G4 G4 G4:2 G4:.5 G4:.5 G4 G4:.5 G4:.5 G4 G4:.5 G4:.5 G4:.5 G4:.5 G4 G4 G4 G4 G4 D4 E4 E4 D4:2 B4 B4 A4 A4 G4:4'},
+  {id:'arirang', e:'🇰🇷', n:'Arirang 아리랑', bpm:92, m:3, t:'D4:1.5 E4:.5 D4:.5 E4:.5 G4:1.5 A4:.5 G4:.5 A4:.5 B4 A4:.5 B4:.5 G4:.5 E4:.5 D4:1.5 E4:.5 D4:.5 E4:.5 G4:1.5 A4:.5 G4:.5 A4:.5 B4:.5 A4:.5 G4:.5 E4:.5 D4:.5 E4:.5 G4:1.5 A4:.5 G4 G4:3 D5:2 D5 D5 B4 A4 B4 A4:.5 B4:.5 G4:.5 E4:.5 D4:1.5 E4:.5 D4:.5 E4:.5 G4:1.5 A4:.5 G4:.5 A4:.5 B4:.5 A4:.5 G4:.5 E4:.5 D4:.5 E4:.5 G4:1.5 A4:.5 G4 G4:3'},
+  {id:'jingle', e:'🎄', n:'Jingle Bells', bpm:120, m:4, t:'E4 E4 E4:2 E4 E4 E4:2 E4 G4 C4:1.5 D4:.5 E4:4 F4 F4 F4:1.5 F4:.5 F4 E4 E4 E4:.5 E4:.5 E4 D4 D4 E4 D4:2 G4:2 E4 E4 E4:2 E4 E4 E4:2 E4 G4 C4:1.5 D4:.5 E4:4 F4 F4 F4:1.5 F4:.5 F4 E4 E4 E4:.5 E4:.5 G4 G4 F4 D4 C4:4'},
+  {id:'joy', e:'☀️', n:'Ode to Joy', bpm:112, m:4, t:'E4 E4 F4 G4 G4 F4 E4 D4 C4 C4 D4 E4 E4:1.5 D4:.5 D4:2 E4 E4 F4 G4 G4 F4 E4 D4 C4 C4 D4 E4 D4:1.5 C4:.5 C4:2 D4 D4 E4 C4 D4 E4:.5 F4:.5 E4 C4 D4 E4:.5 F4:.5 E4 D4 C4 D4 G3:2 E4 E4 F4 G4 G4 F4 E4 D4 C4 C4 D4 E4 D4:1.5 C4:.5 C4:2'},
+];
+
+// Starter beats: 8 steps per bar (two per count). B, P, T, D = first to fourth pad, left to right. The band plays along.
+const DR_BEATS = [
+  {id:'b1', e:'🐣', n:'First Steps',   bpm:76, m:4, lanes:1, d:'Any pad, nice and slow', bars:['B...B...','B...B...','B...B...','B...B...','B.B.B.B.','B.B.B.B.','B.B.B.B.','B.B.B...']},
+  {id:'b2', e:'🎺', n:'Marching Band', bpm:84, m:4, lanes:2, d:'Two colors, take turns',        bars:['B...P...','B...P...','B.P.B.P.','B.P.B.P.','B...P...','B.P.B.P.','B.P.B.P.','B.P.B...']},
+  {id:'b3', e:'🍬', n:'Candy Bounce',  bpm:84, m:4, lanes:2, d:'Two quick hits, then a switch', bars:['BB..P...','BB..P...','BB..P...','BB..P...','B.P.B.P.','BB..P...','B.P.B.P.','BB..P...']},
+  {id:'b4', e:'🎸', n:'Rock Star',     bpm:84, m:4, lanes:4, d:'Four colors, big finish',   bars:['B.T.P.T.','B.T.P.T.','B.T.P.T.','B.T.P.T.','BTPTBTPT','B.T.P.T.','BTPTBTPT','B.P.D...']},
+];
+
+/* ---------- saved things ---------- */
+let drCfg = {kit:'drum', one:false, phones:false, mic:false, thr:.02, leak:0, room:.005, ko:false, lag:{touch:0, key:0, mic:.05},
+  ears:null, set:['orange','sky','blue','purple'], pair:['orange','purple']};
+function drLoadCfg(){ try{ const c = JSON.parse(localStorage.getItem('wct-drum-setup')) || {}; drCfg = {...drCfg, ...c, lag:{...drCfg.lag, ...c.lag}}; }catch(e){} }
+function drSaveCfg(){ try{ localStorage.setItem('wct-drum-setup', JSON.stringify(drCfg)); }catch(e){} }
+function drStats(){ try{ return JSON.parse(localStorage.getItem('wct-drums')) || {}; }catch(e){ return {}; } }
+function drKeepStars(key, n){ const s = drStats(); if(n > (s[key]||0)){ s[key] = n; try{ localStorage.setItem('wct-drums', JSON.stringify(s)); }catch(e){} } updateDrumTile(); }
+function drStarTotal(){ return Object.values(drStats()).reduce((a,b)=>a+b, 0); }
+function updateDrumTile(){ const el = $('drumTileSub'), n = drStarTotal(); if(el) el.textContent = n ? `⭐ ${n} stars` : 'Play the drums!'; }
+
+/* ---------- sound ---------- */
+let drAC = null, drNoise = null, drBus = null;
+function drAudio(){
+  if(!drAC){
+    const AC = window.AudioContext || window.webkitAudioContext; if(!AC) return null;
+    drAC = new AC({latencyHint:'interactive'});
+    drNoise = drAC.createBuffer(1, drAC.sampleRate, drAC.sampleRate);
+    const d = drNoise.getChannelData(0); for(let i=0;i<d.length;i++) d[i] = Math.random()*2-1;
+  }
+  // "playback" lets iPads and iPhones make sound even with the silent switch on
+  try{ if(navigator.audioSession) navigator.audioSession.type = drMic ? 'play-and-record' : 'playback'; }catch(e){}
+  if(drAC.state !== 'running') drAC.resume().catch(()=>{});
+  return drAC;
+}
+function drOutLag(){ const l = drAC.outputLatency || drAC.baseLatency || 0; return l < .5 ? l : 0; }
+function drHeard(){ return drAC.currentTime - drOutLag(); }
+function drNewBus(){ drDropBus(); drBus = drAC.createGain(); drBus.connect(drAC.destination); return drBus; }
+function drDropBus(){ if(drBus){ try{ drBus.disconnect(); }catch(e){} drBus = null; } }
+function drTone(type, f0, f1, dur, g, t, out){
+  const o = drAC.createOscillator(), a = drAC.createGain();
+  o.type = type; o.frequency.setValueAtTime(f0, t); if(f1 !== f0) o.frequency.exponentialRampToValueAtTime(f1, t + dur*.6);
+  a.gain.setValueAtTime(.0001, t); a.gain.linearRampToValueAtTime(g, t+.003); a.gain.exponentialRampToValueAtTime(.0001, t+dur);
+  o.connect(a); a.connect(out); o.start(t); o.stop(t+dur+.02);
+}
+function drHiss(ftype, freq, dur, g, t, out){
+  const s = drAC.createBufferSource(), f = drAC.createBiquadFilter(), a = drAC.createGain();
+  s.buffer = drNoise; f.type = ftype; f.frequency.value = freq;
+  a.gain.setValueAtTime(g, t); a.gain.exponentialRampToValueAtTime(.0001, t+dur);
+  s.connect(f); f.connect(a); a.connect(out); s.start(t, Math.random()*.4); s.stop(t+dur+.02);
+}
+const DR_SYNTH = {
+  drum:[ (t,v,o)=>{ drTone('sine',160,48,.3,.9*v,t,o); drTone('triangle',90,50,.08,.3*v,t,o); },
+         (t,v,o)=>{ drHiss('highpass',1400,.17,.55*v,t,o); drTone('triangle',210,150,.1,.4*v,t,o); },
+         (t,v,o)=>{ drHiss('highpass',7000,.07,.4*v,t,o); },
+         (t,v,o)=>{ drHiss('highpass',5000,.5,.25*v,t,o); drTone('sine',1760,1760,.6,.16*v,t,o); drTone('sine',2637,2637,.45,.1*v,t,o); } ],
+  candy:[ (t,v,o)=>drTone('sine',340,105,.24,.8*v,t,o),
+          (t,v,o)=>drTone('sine',480,1250,.12,.5*v,t,o),
+          (t,v,o)=>drHiss('bandpass',9000,.06,.7*v,t,o),
+          (t,v,o)=>{ drTone('sine',1568,1568,.6,.3*v,t,o); drTone('sine',2093,2093,.5,.2*v,t,o); } ],
+  robot:[ (t,v,o)=>drTone('square',130,45,.2,.35*v,t,o),
+          (t,v,o)=>{ drTone('square',420,180,.1,.2*v,t,o); drHiss('bandpass',2500,.1,.5*v,t,o); },
+          (t,v,o)=>drTone('square',5200,4200,.04,.12*v,t,o),
+          (t,v,o)=>{ drTone('square',880,880,.1,.14*v,t,o); drTone('square',1320,1320,.3,.14*v,t+.08,o); } ],
+};
+function drSound(lane, t, v, out){ DR_SYNTH[drCfg.kit][lane]((t||drAC.currentTime), v||1, out||drAC.destination); }
+function drClick(t, strong, out){ drTone('triangle', strong?1500:1050, strong?1500:1050, .06, strong?.4:.25, t, out); }
+function drPitch(n){ const i = {C:0,D:2,E:4,F:5,G:7,A:9,B:11}[n[0]] + 12*(+n[1]+1); return 440*Math.pow(2,(i-69)/12); }
+function drNote(n, t, dur, out){ const f = drPitch(n); drTone('triangle', f, f, Math.max(.28,dur*.95), .3, t, out); drTone('sine', f*2, f*2, .3, .09, t, out); }
+// With the mic listening, the tablet's own speaker could count as drum hits. The sound check finds out whether
+// the drum is clearly louder than the music; if it isn't, the music goes quiet while she plays.
+function drQuiet(){ return !!drMic && !drCfg.phones; }
+
+/* ---------- hits coming in ---------- */
+let drHitFn = null, drRun = null, drTimers = [], drRAF = 0;
+function drInput(lane, src, ageMs){
+  if(!drAC) return;
+  const now = drAC.currentTime;
+  if(src !== 'mic') drSound(lane, now, 1);
+  drFlash(lane);
+  if(drHitFn) drHitFn(lane, now - Math.min(200, Math.max(0, ageMs||0))/1000 - drOutLag() - (drCfg.lag[src]||0), src);
+}
+function drFlash(lane){
+  const pads = document.querySelectorAll('#drBody .dr-pad'); if(!pads.length) return;
+  const el = pads[pads.length===1 ? 0 : lane]; if(!el) return;
+  el.classList.add('hit'); clearTimeout(el._t); el._t = setTimeout(()=>el.classList.remove('hit'), 110);
+}
+function drTouch(e, lane){ e.preventDefault(); drAudio(); drInput(lane, 'touch', performance.now() - e.timeStamp); }
+function drPadsHTML(n, jam){
+  return `<div class="dr-pads n${n} ${jam?'jam':''}">` + drSet(n).map((id,i)=>{ const p = DR_COLORS[id];
+    return `<button class="dr-pad" style="--pc:${p.c}" onpointerdown="drTouch(event,${i})" oncontextmenu="return false" aria-label="${n===1?'Drum':p.n} pad"><b>${n===1?'Hit any pad!':n===4?p.n.replace(' ','<br>'):p.n}</b></button>`; }).join('') + `</div>`;
+}
+function drMap(o){   // a little picture of her mat. o: {hot, used:[ids], done:[ids]}
+  return `<svg class="dr-map" viewBox="0 0 1516 1000" role="img" aria-label="Your drum pads">` + `<rect x="8" y="8" width="1500" height="984" rx="170" fill="#150830" stroke="rgba(255,255,255,.35)" stroke-width="8"/>` +
+    Object.entries(DR_COLORS).map(([id,p])=>{ const dim = o.used && !o.used.includes(id) ? .28 : 1;
+      return `<g id="drm-${id}" class="${o.hot===id?'hot':''}" opacity="${dim}"><circle cx="${p.x}" cy="${p.y}" r="${p.r-18}" fill="#24133F" stroke="${p.c}" stroke-width="38"/>${o.done && o.done.includes(id) ? `<text x="${p.x}" y="${p.y+38}" font-size="110" text-anchor="middle" fill="#fff">✓</text>` : ''}</g>`; }).join('') + `</svg>`;
+}
+document.addEventListener('keydown', e=>{
+  if($('drums').classList.contains('hidden') || e.repeat || e.metaKey || e.ctrlKey || e.altKey) return;
+  if(!(e.code in DR_KEYS) || /INPUT|TEXTAREA|SELECT/.test(e.target.tagName) || !document.querySelector('#drBody .dr-pad')) return;
+  e.preventDefault(); drAudio(); drInput(DR_KEYS[e.code], 'key', performance.now() - e.timeStamp);
+});
+document.addEventListener('visibilitychange', ()=>{ if(document.hidden && !$('drums').classList.contains('hidden')){ if(drRun || drJam.on || drJam.rec) drHub(); } });
+
+/* Microphone: watch for a sudden jump in loudness */
+let drMic = null;
+async function drMicOn(){
+  if(drMic) return 'ok';
+  if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return 'none';
+  let stream;
+  try{ stream = await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false, noiseSuppression:false, autoGainControl:false}}); }catch(e){ return 'denied'; }
+  if($('drums').classList.contains('hidden')){ stream.getTracks().forEach(t=>t.stop()); return 'left'; }
+  drMic = {stream, pk:0, hits:[]}; const c = drAudio();
+  const an = c.createAnalyser(); an.fftSize = 16384; drMic.node = c.createMediaStreamSource(stream); drMic.node.connect(an);
+  const SZ = 16384, buf = new Float32Array(SZ), sr = c.sampleRate; let last = c.currentTime, env = 0, envD = 0, lastHit = 0, wait = [];
+  drMic.timer = setInterval(()=>{
+    const now = c.currentTime, n = Math.min(SZ-1, Math.floor((now-last)*sr)); if(n < 64) return;
+    last = now; an.getFloatTimeDomainData(buf);
+    for(let i=SZ-n; i+64<=SZ; i+=64){
+      let pk = 0, pd = 0; for(let j=i;j<i+64;j++){ const v = Math.abs(buf[j]), d = Math.abs(buf[j]-buf[j-1]); if(v>pk) pk = v; if(d>pd) pd = d; }
+      const t = now - (SZ-i)/sr;
+      drMic.pk = Math.max(drMic.pk, pk);
+      // a hit = loud enough, and a sudden jump in loudness or in crispness (so a soft hit still counts while a cymbal rings)
+      if(pk > drCfg.thr && (pk > env*1.8 || pd > envD*2.2) && t - lastHit > .11){ lastHit = t; drMic.hits.push(pk); drLampOn();
+        if(drEar || drNeedsColor()) wait.push({t, k:drMic.hits.length-1}); else drInput(0, 'mic', (now-t)*1000); }
+      else if(t - lastHit < .05 && drMic.hits.length) drMic.hits[drMic.hits.length-1] = Math.max(drMic.hits[drMic.hits.length-1], pk);
+      env = Math.max(pk, env * .975); envD = Math.max(pd, envD * .975);
+    }
+    // which pad was it? needs about a tenth of a second of sound; the timing still uses the moment of the hit
+    while(wait.length && now - wait[0].t > DR_WIN/sr + .006){
+      const h = wait.shift(), at = SZ - Math.round((now-h.t)*sr); if(at < DR_WIN) continue;
+      const f = drFeat(buf, at, sr);
+      if(drEar) drEar(f, drMic.hits[h.k]); else if(drCfg.ears) drInput(drWhich(f, h.t), 'mic', (now-h.t)*1000);
+    }
+  }, 12);
+  drCfg.mic = true; drSaveCfg();
+  return 'ok';
+}
+function drLampOn(){ const l = $('drLamp'); if(l){ l.classList.add('on'); clearTimeout(l._t); l._t = setTimeout(()=>l.classList.remove('on'), 140); } }
+
+/* ---- telling pads apart by sound ----
+   Each hit becomes a fingerprint: how loud it is in 24 pitch bands (minus whatever was already
+   sounding just before, like the music or a ringing cymbal), plus how fast it fades. */
+const DR_WIN = 4096;
+const DR_BANDS = [...Array.from({length:17}, (_,i)=>55*Math.pow(2,i/4)), ...Array.from({length:8}, (_,i)=>880*Math.pow(2,(i+1)/2))];
+let drEar = null;
+function drPower(buf, at, fade){   // power spectrum of DR_WIN samples
+  const N = DR_WIN, re = new Float64Array(N), im = new Float64Array(N);
+  for(let i=0;i<N;i++) re[i] = buf[at+i] * (fade ? .5+.5*Math.cos(Math.PI*i/N) : .5-.5*Math.cos(Math.PI*i/N));
+  for(let i=1,j=0;i<N;i++){ let b = N>>1; for(;j&b;b>>=1) j ^= b; j ^= b; if(i<j){ const t = re[i]; re[i] = re[j]; re[j] = t; } }
+  for(let len=2;len<=N;len<<=1){ const a = -2*Math.PI/len, h = len>>1; for(let k=0;k<h;k++){ const c = Math.cos(a*k), s = Math.sin(a*k);
+    for(let i=k;i<N;i+=len){ const j = i+h, x = re[j]*c-im[j]*s, y = re[j]*s+im[j]*c; re[j] = re[i]-x; im[j] = im[i]-y; re[i] += x; im[i] += y; } } }
+  return k=>re[k]*re[k]+im[k]*im[k];
+}
+function drFeat(buf, at, sr){
+  const A = drPower(buf, at, true), B = drPower(buf, at-DR_WIN, false), hz = sr/DR_WIN, e = [];
+  for(let b=0;b<DR_BANDS.length-1;b++){ const lo = Math.round(DR_BANDS[b]/hz), hi = Math.max(lo+1, Math.round(DR_BANDS[b+1]/hz)); let a = 0, p = 0; for(let k=lo;k<hi;k++){ a += A(k); p += B(k); } e.push(Math.max(a*.02, a - p) / (hi-lo) + 1e-12); }
+  const db = e.map(x=>10*Math.log10(x)), top = Math.max(...db), v = db.map(x=>Math.max(x, top-38)), mean = v.reduce((a,x)=>a+x,0)/v.length;
+  const q = DR_WIN>>2, en = (k,d)=>{ let s = 1e-9; for(let i=at+k*q;i<at+(k+1)*q;i++){ const x = d ? buf[i]-buf[i-1] : buf[i]; s += x*x; } return 10*Math.log10(s); };
+  return [...v.map(x=>x-mean), Math.max(-30, en(3,0)-en(0,0)), Math.max(-30, en(3,1)-en(0,1))].map(x=>+x.toFixed(1));
+}
+function drGap(f, id){ const E = drCfg.ears, m = E.m[id]; return f.reduce((a,x,i)=>a + (x-m[i])*(x-m[i])/E.v[i], 0)/f.length; }
+function drAlike(a, b){ return a===b || !!drCfg.ears && drCfg.ears.alike.some(p=>p.includes(a) && p.includes(b)); }
+function drShown(){ return document.querySelectorAll('#drBody .dr-pad').length; }
+function drLearned(){ return !!drMic && !!drCfg.ears && !drCfg.one; }
+function drNeedsColor(){ return drLearned() && drShown() > 1; }
+function drBestPad(f){ return Object.keys(drCfg.ears.m).map(id=>[id, drGap(f,id)]).sort((a,b)=>a[1]-b[1])[0]; }
+function drWhich(f, t){   // lane number, or -1 for a pad that isn't in this game
+  const set = drSet(drShown()), D = set.map(id=>drGap(f,id)), lane = D.indexOf(Math.min(...D)), [o, od] = drBestPad(f);
+  if(drRun && drRun.notes){ const h = t - drOutLag() - drCfg.lag.mic; let n = null;
+    for(const x of drRun.notes) if(x.d===null && Math.abs(h-x.t) <= drRun.w && (!n || Math.abs(h-x.t) < Math.abs(h-n.t))) n = x;
+    if(n && (D[n.l] <= D[lane]*1.3 || drAlike(set[n.l], o))) return n.l;       // a close call goes her way
+    if(!set.includes(o) && od*2 < D[lane] && !drAlike(o, set[lane])) return -1; }
+  return lane;
+}
+function drMicOff(forget){
+  if(drMic){ clearInterval(drMic.timer); drMic.stream.getTracks().forEach(t=>t.stop()); try{ drMic.node.disconnect(); }catch(e){} drMic = null; }
+  if(forget){ drCfg.mic = false; drSaveCfg(); }
+}
+
+/* ---------- screens ---------- */
+function drLater(fn, ms){ drTimers.push(setTimeout(fn, ms)); }
+function drStop(){
+  cancelAnimationFrame(drRAF); drRAF = 0; drTimers.forEach(clearTimeout); drTimers = [];
+  drRun = null; drHitFn = null; drEar = null; clearInterval(drJam.loop); drJam.on = false; drJam.rec = null; drDropBus();
+}
+function drLeave(){ drStop(); drMicOff(); if(drAC && drAC.state === 'running') drAC.suspend().catch(()=>{}); }
+function drEnterMode(){
+  drAudio(); drHub();
+  if(drCfg.mic && !drMic) drMicOn().then(drHubStatus);
+}
+function drBody(html){ $('drBody').innerHTML = html; window.scrollTo(0,0); }
+function drHost(name, html){ const p = PINGS.find(x=>x.n===name); return `<div class="dr-host">${badgeHTML(p)}<div class="dr-say">${html}</div></div>`; }
+function drTop(title, back){ return `<div class="dr-top"><button class="dr-back" onclick="${back||'drHub()'}">◀ Back</button><h2>${title}</h2></div>`; }
+function drStars(n){ return '⭐'.repeat(n) + `<span class="dim">${'⭐'.repeat(3-n)}</span>`; }
+function drHub(){
+  drStop(); const s = drStats(), sum = pre=>Object.keys(s).filter(k=>k.startsWith(pre)).reduce((a,k)=>a+s[k],0);
+  const st = pre=>{ const n = sum(pre); return n ? `⭐ ${n}` : ''; };
+  const tile = (fn, ic, nm, ds, r)=>`<button class="dr-tile" onclick="${fn}"><span class="ic">${ic}</span><span><span class="nm">${nm}</span><span class="ds">${ds}</span></span><span class="st">${r||''}</span></button>`;
+  drBody(drHost('Lalaping', `Welcome to <b>Beat Party</b>, Willow! Grab your sticks. What should we play?`) +
+    tile('drSongsScreen()','🌠','Drum Star','Catch the flying gems in time!', st('song-')) +
+    tile('drJamScreen()','🥁','Free Jam','Hit the pads and make your own music') +
+    tile('drBeatScreen()','💓','Keep the Beat','Stay with me, even when I hide!', st('beat-')) +
+    tile('drCopyScreen()','🎤','Copy Me','Mimicping plays it, you play it back', st('copy-')) +
+    tile('drFindScreen()','📻','Beat Finder','Put on any song and find its beat') +
+    tile('drSetup()','🔌','Hook up your drum pad','<span id="drHubStat"></span>'));
+  drHubStatus();
+}
+function drHubStatus(){
+  const el = $('drHubStat'); if(!el) return;
+  el.textContent = drLearned() ? 'Listening, and I know your colors!' : drMic ? 'Listening with the microphone' : 'For grown-ups';
+}
+
+/* ---- Free Jam ---- */
+const drJam = {on:false, loop:0, rec:null, tape:[], t0:0};
+function drJamScreen(){
+  drStop();
+  drBody(drTop('🥁 Free Jam') +
+    `<div class="dr-picks" id="drKits"></div>` + drPadsHTML(4, true) +
+    `<div class="dr-row"><button class="dr-btn ghost" id="drBandBtn" onclick="drBand()">🎹 Play with a band</button>
+     <button class="dr-btn ghost" id="drRecBtn" onclick="drRec()">🔴 Record</button>
+     <button class="dr-btn ghost hidden" id="drPlayBtn" onclick="drPlayTape()">▶ Play it back</button></div>`);
+  drKitPicks(); $('drPlayBtn').classList.toggle('hidden', !drJam.tape.length);
+  drHitFn = (lane,t)=>{ if(drJam.rec) drJam.rec.push([lane, t - drJam.t0]); };
+}
+function drKitPicks(){ $('drKits').innerHTML = Object.keys(DR_KITS).map(k=>`<button class="dr-pick ${drCfg.kit===k?'on':''}" onclick="drSetKit('${k}')">${DR_KITS[k]}</button>`).join(''); }
+function drSetKit(k){ drCfg.kit = k; drSaveCfg(); drKitPicks(); drAudio(); drSound(0); drSound(3, drAC.currentTime+.18, .7); }
+function drBand(){
+  drAudio(); drJam.on = !drJam.on; $('drBandBtn').textContent = drJam.on ? '⏹ Stop the band' : '🎹 Play with a band';
+  clearInterval(drJam.loop); if(!drJam.on){ drDropBus(); return; }
+  const out = drNewBus(), spb = 60/92; let next = drAC.currentTime + .15, bar = 0;
+  const fill = ()=>{ while(next < drAC.currentTime + 1){ drBandBar(bar++, next, spb, out); next += 4*spb; } };
+  fill(); drJam.loop = setInterval(fill, 200);
+}
+const DR_CHORDS = [['C3','C4','E4','G4'],['A2','A3','C4','E4'],['F2','F3','A3','C4'],['G2','G3','B3','D4']];
+function drBandBar(bar, t, spb, out){
+  const ch = DR_CHORDS[bar % 4], f = drPitch(ch[0]);
+  [0,1.5,2,3].forEach(b=>drTone('triangle', f, f, .35, .4, t+b*spb, out));
+  [1,2,3,2,1,2,3,2].forEach((k,i)=>{ const q = drPitch(ch[k]); drTone('sine', q, q, .3, .1, t+i*spb/2, out); });
+  [0,1,2,3].forEach(b=>drHiss('highpass',8000,.04,.08,t+b*spb,out));
+}
+function drRec(){
+  drAudio(); const b = $('drRecBtn');
+  if(drJam.rec){ drJam.tape = drJam.rec; drJam.rec = null; b.textContent = '🔴 Record again'; $('drPlayBtn').classList.toggle('hidden', !drJam.tape.length); }
+  else { drJam.rec = []; drJam.t0 = drHeard(); b.textContent = '⏹ Stop recording'; $('drPlayBtn').classList.add('hidden'); }
+}
+function drPlayTape(){
+  drAudio(); const t0 = drAC.currentTime + .1, first = drJam.tape[0][1];
+  drJam.tape.forEach(([l,t])=>{ drSound(l, t0+t-first, 1); drLater(()=>drFlash(l), (t-first+.1)*1000); });
+}
+
+/* ---- a run: notes with times, judged as she plays ---- */
+function drMakeRun(o){
+  const spb = 60/o.bpm, t0 = drAC.currentTime + .4, zero = t0 + o.countIn*spb;
+  const notes = o.notes.map(n=>({...n, t:zero + n.b*spb, d:null}));
+  let gap = spb; for(let i=1;i<notes.length;i++) gap = Math.min(gap, notes[i].t - notes[i-1].t);
+  return {...o, spb, t0, zero, notes, w:Math.min(.18, gap*.48), extra:0, pts:0, combo:0, top:0, end:zero + o.beats*spb};
+}
+function drJudge(run, lane, t, src){
+  const any = run.lanes===1 || drCfg.one || (src==='mic' && !drLearned()); let n = null, bd = 9;
+  for(const x of run.notes){ if(x.d !== null || (!any && x.l !== lane)) continue; const d = t - x.t; if(Math.abs(d) < Math.abs(bd)){ bd = d; n = x; } }
+  if(n && Math.abs(bd) <= run.w){ n.d = bd; run.src = src; drPoints(run, Math.abs(bd)); return drSayHit(bd); }
+  const a = run.notes[0], z = run.notes[run.notes.length-1];
+  if(t < a.t - run.w || t > z.t + run.w) return;
+  run.extra++;
+  if(!any && run.notes.some(x=>x.d===null && Math.abs(t-x.t) <= run.w)) drFb('Other color! 👀');
+}
+function drSayHit(d){ const a = Math.abs(d); drFb(a <= .07 ? '✨ Perfect!' : a <= .11 ? '👍 Good!' : d < 0 ? '🐇 A bit early' : '🐢 A bit late'); }
+// Every 8 hits in a row bumps the multiplier, up to x4. Only a missed gem breaks a streak; extra hits don't.
+function drMult(run){ return Math.min(4, 1 + Math.floor(run.combo/8)); }
+function drPoints(run, a){ if(run.pts === undefined) return; run.combo++; run.top = Math.max(run.top, run.combo); run.pts += (a<=.07 ? 100 : a<=.11 ? 70 : 40) * drMult(run); drHud(run); }
+function drHud(run){ const h = $('drHud'); if(!h) return; const m = drMult(run);
+  h.innerHTML = `<span>💎 ${run.pts.toLocaleString()}</span><span>🔥 ${run.combo}</span><span class="x x${m}">×${m}</span>`; }
+function drFb(s){ const el = $('drFb'); if(el) el.textContent = s; }
+function drScore(run){
+  const N = run.notes.length, hits = run.notes.filter(n=>n.d!==null);
+  const pts = hits.reduce((a,n)=>{ const x = Math.abs(n.d); return a + (x<=.07 ? 1 : x<=.11 ? .8 : .5); }, 0);
+  const sc = Math.max(0, pts/N - Math.min(.3, run.extra*.5/N));
+  return {sc, hits:hits.length, total:N, stars: sc>=.8 ? 3 : sc>=.55 ? 2 : sc>=.3 ? 1 : 0};
+}
+function drMedian(a){ const s = [...a].sort((x,y)=>x-y), m = s.length>>1; return s.length%2 ? s[m] : (s[m-1]+s[m])/2; }
+function drResults(run, key, again, back, title){
+  const r = drScore(run), ds = run.notes.filter(n=>n.d!==null).map(n=>n.d);
+  const med = ds.length ? drMedian(ds) : 0, spread = ds.length ? drMedian(ds.map(d=>Math.abs(d-med))) : 1;
+  const offBeat = ds.length >= 8 && Math.abs(med) > .05 && spread < .035;
+  drStop(); if(r.stars) drKeepStars(key, r.stars);
+  let best = 0, newBest = false;
+  if(run.hero){ try{ const B = JSON.parse(localStorage.getItem('wct-drum-best')) || {}; best = B[key]||0; if(run.pts > best){ newBest = true; B[key] = run.pts; localStorage.setItem('wct-drum-best', JSON.stringify(B)); } }catch(e){} }
+  const head = ['Good try!','Nice start!','Great drumming!','Superstar drummer!'][r.stars];
+  const tip = offBeat ? `Every hit was a tiny bit ${med>0?'late':'early'}, but super steady. That might be the gadget, not you!`
+    : r.stars===3 ? 'You stayed right with the beat!'
+    : ds.length < r.total*.6 ? 'Keep going, even if you miss one. Just jump back in!'
+    : med < -.045 ? 'You are zooming ahead like a bunny. Wait for the beat!'
+    : med > .045 ? 'You are a little behind, like a turtle. Get your stick ready early!'
+    : 'Say the numbers out loud while you play. It really helps!';
+  drBody(drTop(title, back) + `<div class="dr-stars">${drStars(r.stars)}</div>
+    <div class="dr-res"><b>${head}</b>You hit ${r.hits} of ${r.total} beats.<br>${run.hero?`💎 ${run.pts.toLocaleString()} points${newBest?' <span class="dr-new">New best!</span>':best?` (best ${best.toLocaleString()})`:''}<br>🔥 ${run.top} in a row<br>`:''}${tip}</div>` +
+    (ds.length ? `<div class="dr-strip">${ds.map(d=>`<i style="left:${(50+d/.18*48).toFixed(1)}%"></i>`).join('')}</div><div class="dr-strip-l"><span>🐇 early</span><span>on the beat</span><span>late 🐢</span></div>` : '') +
+    `<div class="dr-row"><button class="dr-btn" onclick="${again}">🔁 Play again</button><button class="dr-btn ghost" onclick="${back}">Pick another</button>` +
+    (offBeat ? `<button class="dr-btn ghost" id="drFix" data-src="${run.src}" data-med="${med}" onclick="drFixLag(this)">⏱️ Fix the timing</button>` : '') + `</div>`);
+  if(r.stars >= 2){ burstHearts(); const left = PINGS.filter(p=>!album[p.n]); if(left.length) albumCatch(pick(left).n, 'drums'); }
+}
+function drFixLag(b){ const s = b.dataset.src; drCfg.lag[s] = Math.max(-.1, Math.min(.35, (drCfg.lag[s]||0) + +b.dataset.med)); drSaveCfg(); b.remove(); toast('⏱️ Timing fixed! Try again and see.', 3000); }
+
+function drLoop(fn){ cancelAnimationFrame(drRAF); const f = ()=>{ if(!drRun) return; drRAF = requestAnimationFrame(f); fn(drHeard()); }; f(); }
+function drCountNames(){ return drCfg.ko ? ['하나','둘','셋','넷'] : ['1','2','3','4']; }
+function drCountsHTML(m){ return `<div class="dr-counts" id="drCounts">${drCountNames().slice(0,m).map(c=>`<div class="dr-count ${drCfg.ko?'ko':''}">${c}</div>`).join('')}</div>`; }
+function drLight(sel, i){ document.querySelectorAll(sel).forEach((el,k)=>el.classList.toggle('on', k===i)); }
+
+/* ---- Keep the Beat ---- */
+let drBeatPick = {sp:'walk', hide:false};
+function drBeatScreen(){
+  drStop(); const s = drStats();
+  drBody(drTop('💓 Keep the Beat') + drHost('Lalaping', drBeatPick.hide ? `I'll play peekaboo! When I <b>hide</b>, the click stops. Keep the beat going inside your head!` : `I hop on every beat. Hit your drum <b>each time I land</b>!`) +
+    `<div class="dr-picks two"><button class="dr-pick ${drBeatPick.hide?'':'on'}" onclick="drBeatPick.hide=false;drBeatScreen()"><span class="e">🤝</span>Together<small>I help the whole time</small></button>
+      <button class="dr-pick ${drBeatPick.hide?'on':''}" onclick="drBeatPick.hide=true;drBeatScreen()"><span class="e">🙈</span>Peekaboo<small>Can you do it alone?</small></button></div>
+    <div class="dr-lbl">How fast?</div><div class="dr-picks">` +
+    DR_SPEEDS.map(x=>`<button class="dr-pick ${drBeatPick.sp===x.id?'on':''}" onclick="drBeatPick.sp='${x.id}';drBeatScreen()"><span class="e">${x.e}</span>${x.n}<small>${'⭐'.repeat(s[`beat-${x.id}${drBeatPick.hide?'-h':''}`]||0) || 'New'}</small></button>`).join('') +
+    `</div><label class="dr-check"><input type="checkbox" ${drCfg.ko?'checked':''} onchange="drCfg.ko=this.checked;drSaveCfg()"> Count in Korean (하나, 둘, 셋, 넷)</label>
+    <div class="dr-row"><button class="dr-btn" onclick="drBeatGo()">▶ Start</button></div>`);
+}
+function drBeatGo(){
+  drStop(); drAudio(); const sp = DR_SPEEDS.find(x=>x.id===drBeatPick.sp), hideBars = drBeatPick.hide ? [2,4,6,7] : [];
+  const notes = Array.from({length:32}, (_,b)=>({b, l:0, h:hideBars.includes(b>>2)}));
+  const run = drRun = drMakeRun({bpm:sp.bpm, notes, lanes:1, countIn:4, beats:32}), out = drNewBus();
+  for(let b=-4;b<32;b++) if(b<0 || (!notes[b].h && !drQuiet())) drClick(run.zero+b*run.spb, (b+4)%4===0, out);
+  drBody(drTop('💓 Keep the Beat','drBeatScreen()') + `<div class="dr-beat"><div class="dr-turn" id="drTurn">Listen…</div>
+    <div class="dr-bounce" id="drBounce">${badgeHTML(PINGS.find(p=>p.n==='Lalaping'))}</div>${drCountsHTML(4)}</div><div class="dr-fb" id="drFb"></div>` + drPadsHTML(1));
+  drHitFn = (l,t,src)=>drJudge(run,l,t,src);
+  const ping = $('drBounce').firstElementChild; let was = null;
+  drLoop(now=>{
+    const b = (now-run.zero)/run.spb, i = Math.floor(b), f = b-i;
+    if(b < -4) return;
+    const hid = i>=0 && i<32 && notes[i].h;
+    ping.style.transform = `translateY(${-44*4*f*(1-f)}px) scale(${1+.08*Math.max(0,1-f*5)},${1-.1*Math.max(0,1-f*5)})`;
+    $('drBounce').classList.toggle('hide', hid); drLight('#drCounts .dr-count', hid ? -1 : ((i%4)+4)%4);
+    const msg = i<0 ? (i<-1 ? 'Get ready…' : 'Go!') : hid ? '🙈 Keep going!' : i>=32 ? 'Yay!' : 'Hit it!';
+    if(msg!==was){ $('drTurn').textContent = msg; was = msg; }
+    if(now > run.end + .1) drResults(run, `beat-${sp.id}${drBeatPick.hide?'-h':''}`, 'drBeatGo()', 'drBeatScreen()', '💓 Keep the Beat');
+  });
+}
+
+/* ---- Copy Me ---- each bar is 4 beats: T=ta, t=ti-ti, s=shh; B/P and b/p are the same on Boom / Pop */
+const DR_COPY = [
+  {id:1, e:'🌱', n:'Easy',   d:'ta and shh', set:'TTTs', bpm:76, lanes:1},
+  {id:2, e:'🌷', n:'Medium', d:'add ti-ti',  set:'TTts', bpm:80, lanes:1},
+  {id:3, e:'🌳', n:'Tricky', d:'Two colors', set:'BBPPbps', bpm:80, lanes:2},
+];
+let drCopyLv = 1;
+function drBar(set){
+  for(;;){ const p = Array.from({length:4}, ()=>set[Math.floor(Math.random()*set.length)]).join('');
+    if(p[0]==='s' || (p.match(/s/g)||[]).length>2 || /^(.)\1{3}$/.test(p)) continue;
+    if(set.includes('t') && !p.includes('t')) continue; if(set.includes('P') && !(/[Bb]/.test(p) && /[Pp]/.test(p))) continue;
+    return p; }
+}
+function drBarNotes(p, at){ const o = []; [...p].forEach((c,i)=>{ if(c==='s') return; const l = /[Pp]/.test(c)?1:0; o.push({b:at+i, l}); if(/[tbp]/.test(c)) o.push({b:at+i+.5, l}); }); return o; }
+function drCardHTML(c){
+  if(c==='s') return `<div class="dr-card rest"><div class="g">🤫</div>shh</div>`;
+  const P = /[Pp]/.test(c), two = /[tbp]/.test(c), pad = /[Tt]/.test(c) ? drPad(0,1) : drPad(P?1:0,2), col = pad.c, w = /[Tt]/.test(c) ? (two?'ti-ti':'ta') : pad.n + (two?' ×2':'');
+  return `<div class="dr-card" style="--nc:${col}"><div class="g">${two?'<i></i><i></i>':'<i class="big"></i>'}</div>${w}</div>`;
+}
+function drCopyScreen(){
+  drStop(); const s = drStats();
+  drBody(drTop('🎤 Copy Me') + drHost('Mimicping', `I love copying! <b>My turn:</b> I play a beat. <b>Your turn:</b> you play it back!`) +
+    `<div class="dr-picks">` + DR_COPY.map(x=>`<button class="dr-pick ${drCopyLv===x.id?'on':''}" onclick="drCopyLv=${x.id};drCopyScreen()"><span class="e">${x.e}</span>${x.n}<small>${x.d}</small><small>${'⭐'.repeat(s['copy-'+x.id]||0)||'New'}</small></button>`).join('') +
+    `</div><div class="dr-row"><button class="dr-btn" onclick="drCopyGo()">▶ Start</button></div>`);
+}
+function drCopyGo(){
+  drStop(); drAudio(); const lv = DR_COPY.find(x=>x.id===drCopyLv), spb = 60/lv.bpm, ROUNDS = 6, out = drNewBus();
+  const all = {notes:[], extra:0, src:'touch'}; let round = 0, retry = false, pat = drBar(lv.set), T = drAC.currentTime + .4 + 4*spb, run, judged;
+  for(let b=-4;b<0;b++) drClick(T+b*spb, b===-4, out);
+  drBody(drTop('🎤 Copy Me','drCopyScreen()') + `<div style="text-align:center;font:800 15px 'Fredoka';color:#EBDDFF" id="drRound"></div><div class="dr-turn" id="drTurn">Get ready…</div><div class="dr-cards" id="drCards"></div>${drHost('Mimicping','<span id="drMim">Watch my beat!</span>')}<div class="dr-fb" id="drFb"></div>` + drPadsHTML(lv.lanes));
+  const begin = ()=>{   // T = when Mimicping's bar starts; +4 beats is hers; +8 is the cheer
+    judged = false;
+    run = drRun = {lanes:lv.lanes, spb, notes:drBarNotes(pat,4).map(n=>({...n, t:T+n.b*spb, d:null})), extra:0, w:Math.min(.18, spb*(/[tbp]/.test(pat)?.24:.48))};
+    drBarNotes(pat,0).forEach(n=>drSound(n.l, T+n.b*spb, .9, out));
+    for(let b=0;b<12;b++) if(b<4 || !drQuiet()) drClick(T+b*spb, b%4===0, out);
+    $('drRound').textContent = `Beat ${round+1} of ${ROUNDS}`;
+    $('drCards').innerHTML = [...pat].map(drCardHTML).join('');
+  };
+  begin();
+  drHitFn = (l,t,src)=>{ all.src = src; drJudge(run,l,t,src); };
+  let was = '';
+  drLoop(now=>{
+    const b = (now-T)/spb, i = Math.floor(b);
+    const msg = b<0 ? 'Get ready…' : b<3.6 ? '👂 My turn' : b<8 ? '🥁 Your turn!' : '';
+    if(msg && msg!==was){ $('drTurn').textContent = was = msg; if(b<4) drFb(''); }
+    drLight('#drCards .dr-card', b>=0 && b<8 ? i%4 : -1);
+    if(now > T + 8*spb + .05 && !judged){
+      judged = true; const r = drScore(run), ok = r.sc >= .5;
+      if(ok || retry){ all.notes.push(...run.notes); all.extra += run.extra; round++; }
+      $('drTurn').textContent = was = ok ? pick(['🎉 You got it!','✨ Just like me!','💖 So good!']) : retry ? '👍 Nice try! New one!' : '🔁 Same one again!';
+      retry = !ok && !retry; if(!retry) pat = drBar(lv.set);
+      if(round >= ROUNDS) return drLater(()=>drResults(all, 'copy-'+lv.id, 'drCopyGo()', 'drCopyScreen()', '🎤 Copy Me'), 1100);
+      T += 12*spb; drLater(begin, Math.max(0, (T - drAC.currentTime - .5)*1000));
+    }
+  });
+}
+
+/* ---- Drum Star ---- gems fly down the track; hit as each one lands on the line */
+let drSongPick = {id:'b1', lv:1, sp:1};
+function drFindSong(id){ return DR_BEATS.find(q=>q.id===id) || DR_SONGS.find(q=>q.id===id); }
+function drTune(song){
+  if(song.bars) return {notes:[], beats:song.bars.length*4};
+  let b = 0; const o = []; for(let r=0;r<(song.x||1);r++) song.t.split(' ').forEach(x=>{ const [n,d] = x.split(':'); o.push({b, n, d:+(d||1)}); b += +(d||1); }); return {notes:o, beats:b};
+}
+function drChart(song, lv){
+  const tune = drTune(song), o = [];
+  if(song.bars){ song.bars.forEach((p,k)=>[...p].forEach((c,i)=>{ const l = 'BPTD'.indexOf(c); if(l >= 0) o.push({b:k*4+i/2, l}); })); return o; }
+  if(lv===4) return tune.notes.map(n=>({b:n.b, l:0}));
+  for(let b=0;b<tune.beats;b++){ const k = b % song.m, pop = song.m===3 ? k>0 : k%2===1;
+    o.push({b, l: lv===1 ? 0 : pop ? 1 : 0});
+    if(lv===3 && b < tune.beats-1) o.push({b:b+.5, l:2}); }
+  if(lv===3) o[o.length-1].l = 3;   // big finish!
+  return o;
+}
+function drSongsScreen(){
+  drStop(); const s = drStats();
+  const tile = x=>{ const n = DR_LEVELS.reduce((a,l)=>a+(s[`song-${x.id}-${l.id}`]||0),0);
+    return `<button class="dr-tile" onclick="drSongPick={id:'${x.id}',lv:1,sp:${x.bars?1:.8}};drSongScreen()"><span class="ic">${x.e}</span><span><span class="nm">${x.n}</span>${x.d?`<span class="ds">${x.d}</span>`:''}</span><span class="st">${n?`⭐ ${n}/${x.bars?3:12}`:''}</span></button>`; };
+  drBody(drTop('🌠 Drum Star') + `<div class="dr-lbl">Start here: easy beats</div>` + DR_BEATS.map(tile).join('') + `<div class="dr-lbl">Songs</div>` + DR_SONGS.map(tile).join(''));
+}
+function drSongScreen(){
+  drStop(); const s = drStats(), x = drFindSong(drSongPick.id);
+  drBody(drTop(`${x.e} ${x.n}`, 'drSongsScreen()') +
+    (drQuiet() ? drHost('Ariaping', `The microphone is listening, so the music goes <b>quiet</b> after I count. Watch the gems! A <b>sound check</b> might let you keep the music.`) + `<div class="dr-row" style="margin:0 0 14px"><button class="dr-btn ghost" onclick="drCheck()">🎤 Sound check</button></div>`
+               : drHost('Ariaping', ((x.lanes || DR_LEVELS.find(l=>l.id===drSongPick.lv).lanes) === 1 ? `Hit <b>any pad</b> when a gem lands on the line. Get lots in a row for <b>bonus points</b>!` : drMic && !drCfg.ears ? `Any pad counts right now. Want the <b>colors</b> to matter? Teach me what your pads sound like!` : `Hit the <b>same color</b> when a gem lands on the line. Get lots in a row for <b>bonus points</b>!`)) + (drMic && !drCfg.ears ? `<div class="dr-row" style="margin:0 0 14px"><button class="dr-btn ghost" onclick="drTeachGo()">🌈 Teach me your colors</button></div>` : '')) +
+    (x.bars ? '' : `<div class="dr-picks two">` + DR_LEVELS.map(l=>`<button class="dr-pick ${drSongPick.lv===l.id?'on':''}" onclick="drSongPick.lv=${l.id};drSongScreen()"><span class="e">${l.e}</span>${l.n}<small>${l.d}</small><small>${'⭐'.repeat(s[`song-${x.id}-${l.id}`]||0)||'New'}</small></button>`).join('') + `</div>`) +
+    `<div class="dr-lbl">How fast?</div><div class="dr-picks">` +
+    [[.65,'🐢','Slow'],[.8,'🚶','Medium'],[1,'🐇','Real speed']].map(([v,e,n])=>`<button class="dr-pick ${drSongPick.sp===v?'on':''}" onclick="drSongPick.sp=${v};drSongScreen()"><span class="e">${e}</span>${n}</button>`).join('') +
+    `</div><div class="dr-row"><button class="dr-btn ghost" onclick="drSongGo(true)">👀 Watch first</button><button class="dr-btn" onclick="drSongGo()">▶ Play</button></div>`);
+}
+function drSongGo(demo){
+  drStop(); drAudio(); const song = drFindSong(drSongPick.id), lvId = song.bars ? 1 : drSongPick.lv, lanes = song.lanes || DR_LEVELS.find(l=>l.id===lvId).lanes, tune = drTune(song);
+  const run = drRun = drMakeRun({bpm:song.bpm*drSongPick.sp, notes:drChart(song,lvId), lanes, countIn:song.m===3?3:4, beats:tune.beats, hero:true}), out = drNewBus(), at = b=>run.zero+b*run.spb;
+  for(let b=-run.countIn;b<0;b++) drClick(at(b), b===-run.countIn, out);
+  if(demo || !drQuiet()){ tune.notes.forEach(n=>drNote(n.n, at(n.b), n.d*run.spb, out)); if(song.bars) song.bars.forEach((_,k)=>drBandBar(k, at(k*4), run.spb, out)); }
+  if(demo) run.notes.forEach(n=>drSound(n.l, n.t, .8, out));
+  drBody(drTop(demo?'👀 Watch':`${song.e} ${song.n}`, 'drSongScreen()') + (demo ? '' : `<div class="dr-hud" id="drHud"></div>`) + `<canvas class="dr-canvas" id="drCv" aria-label="Falling gems show when to hit"></canvas><div class="dr-fb" id="drFb"></div>` + drPadsHTML(lanes));
+  drHud(run);
+  const cv = $('drCv'), g = cv.getContext('2d'), dpr = Math.min(2, window.devicePixelRatio||1), W = cv.clientWidth, H = cv.clientHeight;
+  cv.width = W*dpr; cv.height = H*dpr; g.scale(dpr,dpr); g.textAlign = 'center'; g.textBaseline = 'middle';
+  // the track leans away like a road: depth 0 = the line, 1 = the far end (4.5 beats ahead)
+  const line = H-42, top = 26, far = .42, LW = W/lanes, ahead = run.spb*4.5, R = Math.min(27, LW*.36), names = drCountNames();
+  const sc = z=>1/(1+Math.max(-.25,z)*(1/far-1)), Y = s=>top+(line-top)*(s-far)/(1-far), X = (x,s)=>W/2+(x-W/2)*s;
+  const sky = g.createLinearGradient(0,0,0,H); sky.addColorStop(0,'#3B1670'); sky.addColorStop(1,'#160833');
+  const quad = (x0,x1,s0,s1)=>{ g.beginPath(); g.moveTo(X(x0,s0),Y(s0)); g.lineTo(X(x1,s0),Y(s0)); g.lineTo(X(x1,s1),Y(s1)); g.lineTo(X(x0,s1),Y(s1)); g.closePath(); g.fill(); };
+  if(!demo) drHitFn = (l,t,src)=>drJudge(run,l,t,src);
+  drLoop(now=>{
+    g.fillStyle = sky; g.fillRect(0,0,W,H);
+    const hot = drMult(run), near = 1.16;
+    for(let l=0;l<lanes;l++){ g.globalAlpha = .22 + .07*hot; g.fillStyle = drPad(l,lanes).c; quad(l*LW+2,(l+1)*LW-2,far,near); }
+    g.globalAlpha = 1;
+    const b0 = Math.ceil((now-run.zero)/run.spb - .5);
+    for(let b=b0;b<b0+6;b++){ const z = (at(b)-now)/ahead; if(b>tune.beats || z>1) break; const s = sc(z); g.fillStyle = b%song.m===0 ? 'rgba(255,255,255,.45)' : 'rgba(255,255,255,.17)'; g.fillRect(X(0,s), Y(s)-1, W*s, 2.5*s); }
+    g.fillStyle = hot>1 ? '#FFF3B0' : '#FFD86B'; g.fillRect(0,line-2,W,4);
+    for(let l=0;l<lanes;l++){ g.fillStyle = '#150830'; g.strokeStyle = drPad(l,lanes).c; g.lineWidth = 4; g.beginPath(); g.ellipse((l+.5)*LW,line,R+6,(R+6)*.75,0,0,7); g.fill(); g.stroke(); }
+    for(let k=run.notes.length-1;k>=0;k--){           // far gems first, so near ones sit on top
+      const n = run.notes[k], dt = n.t-now, z = dt/ahead; if(z > 1 || dt < -.5) continue;
+      if(demo && dt <= 0 && !n.f){ n.f = 1; drFlash(n.l); }
+      const got = n.d !== null || n.f; if(got && dt < -.25) continue;
+      if(!demo && !got && !n.miss && dt < -(run.w+.19+Math.max(0,drCfg.lag[run.src]||0))){ n.miss = 1; if(run.combo){ run.combo = 0; drHud(run); } }
+      const s = got ? 1 : sc(z), x = X((n.l+.5)*LW, s), y = got ? line : Y(s), r = R*s*(got ? 1+Math.min(.7,Math.max(0,-dt*4)) : 1);
+      g.globalAlpha = got ? Math.max(0,Math.min(1,1+dt*4)) : dt < -run.w ? .25 : Math.min(1,(1-z)*6);
+      g.fillStyle = 'rgba(0,0,0,.35)'; g.beginPath(); g.ellipse(x,y+r*.32,r,r*.72,0,0,7); g.fill();
+      g.fillStyle = drPad(n.l,lanes).c; g.beginPath(); g.ellipse(x,y,r,r*.8,0,0,7); g.fill();
+      g.strokeStyle = '#fff'; g.lineWidth = 2.5*s; g.stroke();
+      if(got){ g.fillStyle = '#fff'; g.font = `${Math.round(r*.95)}px sans-serif`; g.fillText('✨', x, y+1); }
+      else { g.fillStyle = '#24133F'; g.beginPath(); g.ellipse(x,y,r*.55,r*.44,0,0,7); g.fill(); }   // looks like her pads: a bright ring, dark middle
+      g.globalAlpha = 1;
+    }
+    const c = Math.floor((now-run.zero)/run.spb);
+    if(c < 0 && c >= -run.countIn){ g.fillStyle = '#fff'; g.font = "800 72px Fredoka, sans-serif"; g.fillText(names[c+run.countIn], W/2, H*.42); }
+    g.fillStyle = 'rgba(255,255,255,.25)'; g.fillRect(0,0,W,5); g.fillStyle = '#FFD86B'; g.fillRect(0,0,W*Math.max(0,Math.min(1,(now-run.zero)/(run.end-run.zero))),5);
+    if(now > run.end + .15){ if(demo) drSongScreen(); else drResults(run, `song-${song.id}-${lvId}`, 'drSongGo()', 'drSongScreen()', `${song.e} ${song.n}`); }
+  });
+}
+
+/* ---- Beat Finder ---- she taps along to any music; we only judge how even her taps are */
+function drFindScreen(){
+  drStop(); let taps = [], won = false;
+  drBody(drTop('📻 Beat Finder') + drHost('Lalaping', drMic ? `The microphone can't tell your drum from the music, so <b>tap the pad on the screen</b> for this one.` : `Put on your <b>favorite song</b>. Listen for the thump, thump, thump… then hit along with it!`) +
+    `<div class="dr-bpm"><span id="drBpm">?</span><small id="drBpmSub">Hit 5 times to find the beat</small></div>
+    <div class="dr-meter"><i id="drMeter"></i></div><div class="dr-fb" id="drFb">How steady are you?</div>` + drPadsHTML(1));
+  drHitFn = (l,t,src)=>{
+    if(src==='mic') return;
+    if(taps.length && t - taps[taps.length-1] > 2.5){ taps = []; won = false; }
+    taps.push(t); taps = taps.slice(-9); if(taps.length < 5) return;
+    const g = taps.slice(1).map((x,i)=>x-taps[i]), m = drMedian(g), wob = g.reduce((a,x)=>a+Math.abs(x-m),0)/g.length/m, bpm = Math.round(60/m);
+    const pct = Math.max(4, Math.min(100, 100 - (wob-.02)*600));
+    $('drBpm').textContent = `${bpm<76?'🐢':bpm<100?'🚶':bpm<130?'🐇':'🚀'} ${bpm}`; $('drBpmSub').textContent = 'beats every minute';
+    $('drMeter').style.width = pct+'%';
+    drFb(pct>80 ? '✨ Super steady!' : pct>50 ? '👍 Pretty steady!' : '👂 Listen for the thump…');
+    if(pct>80 && taps.length===9 && !won){ won = true; burstHearts(); }
+  };
+}
+
+/* ---- Hook up your drum pad (for grown-ups) ---- */
+function drSetup(){
+  drStop(); drAudio();
+  const ear = drCfg.ears ? `Colors learned: ${Object.keys(drCfg.ears.m).length}. Game colors: ${drCfg.set.map(i=>DR_COLORS[i].n.toLowerCase()).join(', ')}.` : '';
+  drBody(drTop('🔌 Hook up your drum pad') +
+   `<div class="dr-panel"><h3>1. Listen to the drum 🎤</h3>
+      <p>Turn the drum on with its own speaker playing (no headphones in the drum). Put this screen right next to it. Sound is only checked for hits, never saved or sent.</p>
+      <button class="dr-btn" id="drMicBtn" onclick="drMicToggle()"></button> <span class="dr-lamp" id="drLamp"></span>
+      <div class="dr-status" id="drMicStat"></div></div>
+    <div id="drMicMore"><div class="dr-panel"><h3>2. Sound check 🎚️</h3>
+      <p>Finds out if the drum is loud enough to keep the music on while she plays.</p>
+      <button class="dr-btn" onclick="drCheck()">Start</button>
+      <label class="dr-check"><input type="checkbox" ${drCfg.phones?'checked':''} onchange="drCfg.phones=this.checked;drSaveCfg()"> Keep the music on (the sound check sets this)</label>
+      <label class="dr-check" style="display:block">Hears small taps <input type="range" min="1" max="10" step=".5" value="${Math.log(drCfg.thr/.36)/Math.log(.62)}" style="width:100%" oninput="drCfg.thr=.36*Math.pow(.62,+this.value);drSaveCfg()"></label></div>
+    <div class="dr-panel"><h3>3. Teach me your colors 🌈</h3>
+      <p>Hit each pad 5 times so the app learns its sound. If you press KIT or SPECIAL on the drum, the sounds change, so teach it again.</p>
+      <button class="dr-btn" onclick="drTeachGo()">${drCfg.ears?'Teach again':'Start'}</button> ${drCfg.ears?'<button class="dr-btn ghost" onclick="drTry()">Try it</button>':''}
+      <div class="dr-status">${ear}</div>
+      <label class="dr-check"><input type="checkbox" ${drCfg.one?'checked':''} onchange="drCfg.one=this.checked;drSaveCfg()"> Easy mode: any pad counts</label></div></div>
+    <div class="dr-panel"><h3>Fix the timing ⏱️</h3><p>Do this if hits always say early or late.</p><button class="dr-btn" onclick="drCal()">Start</button></div>
+    <div class="dr-panel"><h3>No drum handy? 👆</h3><p>Tap the pads on the screen, or use keys F, J, D and K.</p></div>`);
+  drMicStatus();
+}
+async function drMicToggle(){ drAudio(); let r = ''; if(drMic) drMicOff(true); else r = await drMicOn(); if($('drMicBtn')) drMicStatus(r); }
+function drMicStatus(r){
+  const b = $('drMicBtn'); if(!b) return; b.textContent = drMic ? 'Stop listening' : 'Start listening';
+  $('drMicStat').textContent = r==='denied' ? 'Microphone was blocked. Allow it for this site in the browser settings.' : r==='none' ? "This browser can't use the microphone here." : drMic ? 'Hit the drum. The light should blink once per hit.' : '';
+  $('drMicMore').classList.toggle('hidden', !drMic);
+  $('drMicStat').classList.toggle('bad', r==='denied' || r==='none');
+}
+// Sound check: how loud is our own music in the mic, and how loud is the drum?
+function drCheck(){
+  drStop(); drAudio(); if(!drMic) return drSetup();
+  const show = (h,p)=>{ $('drChk').innerHTML = `<b>${h}</b>${p}`; };
+  drBody(drTop('🎤 Sound check','drSetup()') + `<div class="dr-res" id="drChk"></div><div class="dr-stars" id="drChkN"></div>`);
+  show('Shh… don’t drum yet!','I am playing some music to hear how loud it is.');
+  const out = drNewBus(), t0 = drAC.currentTime + .4, tune = drTune(DR_SONGS[2]).notes;
+  tune.filter(n=>n.b<8).forEach(n=>drNote(n.n, t0+n.b*.45, n.d*.45, out)); [0,1].forEach(k=>drBandBar(k, t0+k*1.8, .45, out));
+  drLater(()=>{ drMic.pk = 0; }, 350);
+  drLater(()=>{
+    const leak = drMic.pk; show('Shh… one more second!','Now I am listening to your quiet room.');
+    drLater(()=>{ drMic.pk = 0; }, 500);
+    drLater(()=>{ const room = drMic.pk; drMic.hits = []; drCfg.thr = Math.max(.012, room*2); let tries = 0; show('Now hit your drum 5 times!','Nice and slow, as hard as you normally play.');
+    drCfg.leak = leak; drCfg.room = room; const wait = setInterval(()=>{
+      if(!drMic || !$('drChk')) return clearInterval(wait);
+      $('drChkN').textContent = '🥁'.repeat(Math.min(5, drMic.hits.length)); if(drMic.hits.length < 5){ if(++tries === 190) show('I can’t hear 5 hits yet','Put the drum closer to the screen, or find a quieter spot. Keep hitting!'); return; }
+      clearInterval(wait);
+      drLater(()=>{
+        const hit = drMedian(drMic.hits), ok = hit > leak*2.2;
+        drCfg.phones = ok; drCfg.thr = ok ? Math.max(Math.sqrt(leak*hit), hit*.25) : hit*.3; drSaveCfg(); drStop();
+        show(ok ? '🎉 Perfect!' : '🔉 The music is a bit loud', ok ? 'Your drum is louder than my music, so the music can stay on while you play.' : 'I can’t tell your drum from my music yet. Turn the volume down, or move the drum closer, and check again. Until then the music goes quiet while you play.');
+        $('drChkN').outerHTML = `<div class="dr-row"><button class="dr-btn" onclick="drSongsScreen()">🌠 Play Drum Star</button><button class="dr-btn ghost" onclick="drCheck()">Check again</button></div>`;
+      }, 250);
+    }, 80); drTimers.push(wait); }, 1500);
+  }, 4700);
+}
+/* ---- Teach me your colors ---- */
+const DR_NEED = 5;
+let drLes = null;   // {order, i, got:{id:[fingerprints]}, pk:{id:[loudness]}}
+function drTeachGo(){
+  drStop(); drAudio(); if(!drMic) return drMicOn().then(r=>r==='ok' ? drTeachGo() : drSetup());
+  drLes = {order:[...DR_FRONT], i:0, got:{}, pk:{}}; drTeachPad();
+}
+function drTeachPad(){
+  drStop(); drAudio(); const L = drLes, id = L.order[L.i], p = DR_COLORS[id], got = L.got[id] = [], pk = L.pk[id] = [];
+  drCfg.thr = Math.max(.012, drCfg.room*2);
+  drBody(drTop('🌈 Teach me your colors','drSetup()') + `<div class="dr-turn">Hit <span style="color:${p.c};filter:brightness(1.15)">${p.n}</span> ${DR_NEED} times</div>${drMap({hot:id, done:Object.keys(L.got).filter(k=>k!==id && L.got[k].length)})}
+    <div class="dr-dots" id="drDots"></div><div class="dr-fb" id="drFb">One hit at a time, nice and slow</div>` +
+    `<div class="dr-row"><button class="dr-btn ghost" onclick="drTeachPad()">↩️ Oops, redo this one</button>${DR_FRONT.includes(id)?'':'<button class="dr-btn ghost" onclick="drTeachSkip()">Skip this pad</button>'}</div>`);
+  const dots = ()=>{ $('drDots').innerHTML = Array.from({length:DR_NEED}, (_,k)=>`<i style="${k<got.length?`background:${p.c}`:''}"></i>`).join(''); };
+  dots();
+  drLater(()=>{ drEar = (f, loud)=>{ if(got.length >= DR_NEED) return; got.push(f); pk.push(loud); dots(); if(got.length === DR_NEED){ drFb('✨ Got it!'); drLater(drTeachNext, 900); } }; }, 350);
+}
+function drTeachSkip(){ delete drLes.got[drLes.order[drLes.i]]; drTeachNext(); }
+function drTeachNext(){ const L = drLes; L.i++; if(L.i < L.order.length) return drTeachPad(); drTeachDone(); }
+function drTeachMore(){ drLes.order.push('yellow','lime','green','red','pink'); drTeachPad(); }
+// Turn the samples into averages, and find pads that sound too much alike to tell apart.
+function drLearn(got){
+  const ids = Object.keys(got).filter(k=>got[k].length >= 3), K = got[ids[0]][0].length, mean = a=>Array.from({length:K}, (_,i)=>a.reduce((s,f)=>s+f[i],0)/a.length), m = {};
+  ids.forEach(id=>m[id] = mean(got[id]));
+  const v = Array.from({length:K}, (_,i)=>{ let s = 0, n = 0; ids.forEach(id=>got[id].forEach(f=>{ s += (f[i]-m[id][i])**2; n++; })); return s/Math.max(1,n-ids.length) + 6; });
+  const d = (f,g)=>f.reduce((s,x,i)=>s+(x-g[i])**2/v[i],0)/K, sep = (a,b)=>d(m[a],m[b]), alike = [];
+  ids.forEach((a,i)=>ids.slice(i+1).forEach(b=>{
+    const mix = [[a,b],[b,a]].some(([p,q])=>got[p].some((f,k)=>d(f, mean(got[p].filter((_,j)=>j!==k))) >= d(f, m[q])*.7));   // would any sample be mistaken?
+    if(mix || sep(a,b) < 1.2) alike.push([a,b]); }));
+  return {m, v, alike, sep};
+}
+function drTeachDone(){
+  drStop(); const {m, v, alike, sep} = drLearn(drLes.got), ids = Object.keys(m), isAlike = (a,b)=>alike.some(p=>p.includes(a)&&p.includes(b));
+  // pick the four easiest pads to tell apart; the front row wins if it is good enough
+  const combos = k=>{ const o = [], go = (s,i)=>{ if(s.length===k) return o.push(s); for(let j=i;j<ids.length;j++) go([...s,ids[j]], j+1); }; go([],0); return o; };
+  const rate = s=>{ let bad = 0, low = 9; s.forEach((a,i)=>s.slice(i+1).forEach(b=>{ if(isAlike(a,b)) bad++; low = Math.min(low, Math.sqrt(sep(a,b))); })); return -100*bad + Math.min(low,3)*2 + s.filter(x=>DR_FRONT.includes(x)).length*.8 - (s.length===2 && s.includes('sky') && s.includes('blue') ? 5 : 0); };
+  const best = k=>combos(k).sort((a,b)=>rate(b)-rate(a))[0].sort((a,b)=>DR_COLORS[a].x-DR_COLORS[b].x);
+  const r1 = x=>+x.toFixed(2);
+  drCfg.ears = {m:Object.fromEntries(ids.map(i=>[i, m[i].map(r1)])), v:v.map(r1), alike}; drCfg.set = best(4);
+  const pr = combos(2).filter(p=>p.every(x=>drCfg.set.includes(x))).sort((a,b)=>rate(b)-rate(a))[0]; drCfg.pair = pr.sort((a,b)=>DR_COLORS[a].x-DR_COLORS[b].x);
+  // listen for the softest pad she will use; if the music would drown it out, go quiet while she plays
+  const soft = Math.min(...drCfg.set.map(i=>drMedian(drLes.pk[i]))); let note = '';
+  if(drCfg.phones && soft < drCfg.leak*1.9){ drCfg.phones = false; note = ' One of these pads is softer than my music, so the music will go quiet while you play. Turn the drum up and run the sound check again to change that.'; }
+  drCfg.thr = Math.max(.012, soft*.4, drCfg.room*2, drCfg.phones ? drCfg.leak*1.25 : 0); drSaveCfg();
+  const nm = i=>DR_COLORS[i].n, clash = alike.filter(p=>p.every(x=>drCfg.set.includes(x))), more = drLes.order.length === 4;
+  drBody(drTop('🌈 Teach me your colors','drSetup()') + `<div class="dr-res"><b>${clash.length ? 'Some pads sound the same' : 'I know your colors!'}</b>` +
+    (clash.length ? `${clash.map(p=>p.map(nm).join(' and ')).join(', ')} sound alike to me${more ? '. Teach me the other five pads, and I will pick the four that are easiest to hear.' : ', so either one counts in the games.'}`
+                  : `Your game colors are ${drCfg.set.map(nm).join(', ')}.`) + `${note}</div>${drMap({used:drCfg.set})}
+    <div class="dr-row"><button class="dr-btn" onclick="${clash.length && more ? 'drTeachMore()' : 'drTry()'}">${clash.length && more ? 'Teach the other pads' : '👂 Try it out'}</button>
+    <button class="dr-btn ghost" onclick="${clash.length && more ? 'drTry()' : 'drSongsScreen()'}">${clash.length && more ? 'Use these anyway' : '🌠 Play Drum Star'}</button></div>`);
+}
+function drTry(){
+  drStop(); drAudio(); if(!drMic) return drMicOn().then(r=>r==='ok' ? drTry() : drSetup());
+  const ids = Object.keys(drCfg.ears.m);
+  drBody(drTop('👂 Try it out','drSetup()') + `<div class="dr-turn" id="drTurn">Hit a pad!</div>${drMap({used:ids})}<div class="dr-fb" id="drFb">I will guess which one it was</div>
+    <div class="dr-row"><button class="dr-btn" onclick="drSongsScreen()">🌠 Play Drum Star</button><button class="dr-btn ghost" onclick="drTeachGo()">Teach again</button></div>`);
+  drEar = f=>{ const id = drBestPad(f)[0], g = $('drm-'+id), twins = ids.filter(x=>x!==id && drAlike(x,id)); $('drTurn').innerHTML = `<span style="color:${DR_COLORS[id].c};filter:brightness(1.15)">${DR_COLORS[id].n}!</span>`;
+    drFb(twins.length ? `(or ${twins.map(x=>DR_COLORS[x].n).join(' or ')}, they sound alike)` : ''); document.querySelectorAll('.dr-map .hot').forEach(x=>x.classList.remove('hot')); g.classList.add('hot'); };
+}
+function drCal(){
+  drStop(); drAudio(); const run = drRun = drMakeRun({bpm:80, notes:Array.from({length:12},(_,b)=>({b,l:0})), lanes:1, countIn:4, beats:12}), out = drNewBus(), got = {};
+  const quiet = drQuiet();
+  for(let b=-4;b<12;b++) if(b<0 || !quiet) drClick(run.zero+b*run.spb, (b+4)%4===0, out);
+  drBody(drTop('⏱️ Fix the timing','drSetup()') + `<div class="dr-res" style="margin-bottom:14px"><b>Hit along with the beat</b>${quiet?'The click stops after 4, so watch the numbers.':'Listen to the click and hit right with it, 12 times.'}</div><div class="dr-beat">${drCountsHTML(4)}</div>` + drPadsHTML(1));
+  drHitFn = (l,t,src)=>{ const raw = t + (drCfg.lag[src]||0), b = Math.round((raw-.06-run.zero)/run.spb); if(b>=0 && b<12) (got[src] = got[src]||[]).push(raw - run.zero - b*run.spb); };
+  drLoop(now=>{
+    const i = Math.floor((now-run.zero)/run.spb); drLight('#drCounts .dr-count', now<run.t0 ? -1 : ((i%4)+4)%4);
+    if(now < run.end + .2) return;
+    const src = Object.keys(got).sort((a,b)=>got[b].length-got[a].length)[0], ok = src && got[src].length >= 7; let med = 0;
+    if(ok){ med = drMedian(got[src]); drCfg.lag[src] = Math.max(-.1, Math.min(.35, med)); drSaveCfg(); }
+    drStop(); drBody(drTop('⏱️ Fix the timing','drSetup()') + `<div class="dr-res"><b>${ok?'All set!':"Didn't catch enough hits"}</b>${ok?`Hits were ${Math.abs(Math.round(med*1000))} thousandths of a second ${med<0?'early':'late'}. The games will allow for that now.`:'Try again and hit on every number.'}</div><div class="dr-row"><button class="dr-btn" onclick="${ok?'drHub()':'drCal()'}">${ok?'Done':'🔁 Try again'}</button></div>`);
+  });
+}
+
 applyTheme(); buildThemeGems(); initSplash(); initSky();
 loadAlbum(); updateAlbumTile(); loadMystery();
 buildChips(); renderGrid(); buildSeasonPick(); nextQ(); newWordRound(); newShadowRound();
@@ -7331,6 +8106,7 @@ initDetective();
 initTeaParty();
 updateBondsTile();
 updateQuestTile();
+drLoadCfg(); updateDrumTile();
 initRummy();
 initArcade();
 stInitStage();
